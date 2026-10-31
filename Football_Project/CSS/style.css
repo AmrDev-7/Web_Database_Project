@@ -1,0 +1,78 @@
+.logo {
+    width: 45px;
+    padding: 10px;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* background-color: darkblue; */
+    background-image: url(/Football_Project/images/navbar_background.jpg);
+    background-size: cover;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    padding: 10px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+}
+
+.login_containor {
+    height: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login_containor h2 {
+    color: white;
+}
+
+fieldset {
+    border: none;
+    padding: 30px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+    background-image: url(/Football_Project/images/navbar_background.jpg);
+    background-size: cover;
+}
+
+body {
+    background-image: url("/Football_Project/images/background.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+input {
+    border: 3px solid darkblue;
+    box-shadow: 1px 4px 8px rgba(2, 9, 17, 0.5);
+    padding: 4px;
+    width: 85%;
+    margin: 15px;
+
+}
+
+input[type="submit"] {
+    background-color: rgb(4, 4, 146);
+    color: white;
+    border: none;
+    box-shadow: 1px 4px 8px rgba(2, 9, 17, 0.5);
+    padding: 10px;
+    align-items: center;
+    width: 40%;
+}
+
+label {
+    color: white;
+}
