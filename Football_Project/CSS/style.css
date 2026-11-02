@@ -1,6 +1,7 @@
 .logo {
     width: 45px;
     padding: 10px;
+    border-radius: 10px;
 }
 
 
@@ -12,6 +13,7 @@
     background-image: url(/Football_Project/images/navbar_background.jpg);
     background-size: cover;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
 }
 
 .navbar ul {
@@ -33,7 +35,7 @@
     align-items: center;
 }
 
-.login_containor h2 {
+.login_containor h1 {
     color: white;
 }
 
@@ -44,6 +46,7 @@ fieldset {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
     background-image: url(/Football_Project/images/navbar_background.jpg);
     background-size: cover;
+    border-radius: 10px;
 }
 
 body {
@@ -59,7 +62,8 @@ input {
     box-shadow: 1px 4px 8px rgba(2, 9, 17, 0.5);
     padding: 4px;
     width: 85%;
-    margin: 15px;
+    margin: 20px;
+    border-radius: 10px;
 
 }
 
@@ -71,6 +75,12 @@ input[type="submit"] {
     padding: 10px;
     align-items: center;
     width: 40%;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 label {
