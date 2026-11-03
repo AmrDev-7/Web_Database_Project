@@ -1,0 +1,96 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+ 
+  color:white;
+  background:  url("stadium.png") center / cover  fixed;
+}
+
+main {
+  padding: 30px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+
+.intro {
+  max-width: 650px;
+  margin: 0 auto 20px ;
+}   
+
+
+.card {
+  display: flex;
+  max-width: max-content;
+  padding: 20px;
+  border-radius: 40px;
+  background: url(dark\ football.jpg);
+ 
+}
+
+.card img {
+  width: 300px;
+}
+
+.card h2 {
+  font-size: 40px;
+  margin-bottom: 18px;
+}
+
+.card p {
+  font-size: large;
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+.play {
+  
+  padding: 20px 10px;
+  background: #3f7d12;
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.play:hover {
+  background: #57a31b;
+}
+
+    .game {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.info {
+  max-width: 350px;
+  padding: 25px;
+  text-align: left;
+  background-color: rgb(34, 29, 29);
+  border-radius: 50px;
+}
+
+.info h3 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.info p {
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.info ul {
+  padding-left: 20px;
+  line-height: 1.8;
+}
