@@ -5,9 +5,8 @@
 }
 
 body {
- 
-  color:white;
-  background:  url("stadium.png") center / cover  fixed;
+  color: white;
+  background: url("/Football_Project/images/stadium.png") center / cover fixed;
 }
 
 main {
@@ -22,8 +21,8 @@ h1 {
 
 .intro {
   max-width: 650px;
-  margin: 0 auto 20px ;
-}   
+  margin: 0 auto 20px;
+}
 
 
 .card {
@@ -31,8 +30,7 @@ h1 {
   max-width: max-content;
   padding: 20px;
   border-radius: 40px;
-  background: url(dark\ football.jpg);
- 
+  background: url(/Football_Project/images/dark\ football.jpg);
 }
 
 .card img {
@@ -51,7 +49,7 @@ h1 {
 }
 
 .play {
-  
+
   padding: 20px 10px;
   background: #3f7d12;
   color: white;
@@ -64,7 +62,7 @@ h1 {
   background: #57a31b;
 }
 
-    .game {
+.game {
   min-height: 90vh;
   display: flex;
   align-items: center;

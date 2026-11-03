@@ -6,20 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Football League</title>
     <link rel="stylesheet" href="CSS/style.css">
+    <script src="JS/main.js"></script>
 </head>
 
 <body>
-    <nav class="navbar">
-        <img src="/Football_Project/images/logo.jpg" alt="Banner" class="logo">
-        <ul>
-            <li><a href="">Home</a></li>
-            <li><a href="">Standings</a></li>
-            <li><a href="">Stats</a></li>
-            <li><a href="">Teams</a></li>
-            <li><a href="">Matches</a></li>
-            <li><a href="">Admin</a></li>
-        </ul>
-    </nav>
+    
+    <div id="navbar"></div>
     <div class="login_containor">
         <form action="">
             <fieldset>
@@ -30,8 +22,11 @@
                 <input type="password" name="password" id=""> <br>
                 <div class="buttons-container">
                     <input type="submit" value="Login">
-                    <input type="submit" value="Create Account"> <!--Add js to transform to Register page -->
+                    <!-- <input type="submit" value="Create Account"> Add js to transform to Register page -->
                 </div>
+                <label for="register"><b>Don't have an account? <a class="change"
+                            href="/Football_Project/register.html">register</a>
+                    </b></label>
             </fieldset>
         </form>
     </div>
