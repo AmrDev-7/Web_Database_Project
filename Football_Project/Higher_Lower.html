@@ -6,15 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Football League</title>
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/Higher_Lower.css">
     <script src="JS/main.js"></script>
+    <script src="JS/Higher_Lower.js"></script>
 </head>
 
 <body>
+    <img src="/images/H_or_LBackground.jpg" alt="Background Image" class="background-image">
     <div id="navbar"></div>
-    <div id="intro-screen">
+    <div class="intro-screen">
         <h1>Higher or Lower Game</h1>
-        <p>Guess whether the next football player's goals or assists or price is higher or lower than the current one.
+        <p>Guess whether the next football player's higher or lower than the current one.
         </p>
+    </div>
+    <div class="GoalsMode">
+        <img src="/Football_Project/images/Goals.jpg" alt="Goals Image" class="GoalsImage">
+        <h2>Goals Mode</h2>
+        <p>In this mode, you will be presented with two football players. Your task is to guess whether the next
+            player's total goals scored in their premier league career is higher or lower than the current player's
+            total goals.
+        </p>
+        <button id="PlayGoalsButton">Play</button>
+    </div>
+    <div class="AssistsMode">
+        <img src="/Football_Project/images/Assists.jpg" alt="Assists Image" class="AssistsImage">
+        <h2>Assists Mode</h2>
+        <p>In this mode, you will be presented with two football players. Your task is to guess whether the next
+            player's total assists made in their premier league career is higher or lower than the current player's
+            total assists.
+        </p>
+        <button id="PlayAssistsButton">Play</button>
+    </div>
+    <div class="FantasyPriceMode">
+        <img src="/Football_Project/images/Price.jpg" alt="Fantasy Price Image" class="FantasyPriceImage">
+        <h2>Fantasy Price Mode</h2>
+        <p>In this mode, you will be presented with two football players. Your task is to guess whether the next
+            player's fantasy price is higher or lower than the current player's fantasy price.
+        </p>
+        <button id="PlayFantasyPriceButton">Play</button>
     </div>
 
 
