@@ -41,7 +41,7 @@
     justify-content: center;
 }
 
-fieldset {
+.login_fieldset , .register_fieldset {
     border: none;
     padding: 30px;
     background-color: white;
@@ -51,7 +51,7 @@ fieldset {
     border-radius: 10px;
 }
 
-body {
+.login_body , .register_body {
     background-image: url("/Football_Project/images/background.jpg");
     background-position: center;
     background-size: cover;
