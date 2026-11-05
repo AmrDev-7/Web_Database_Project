@@ -4,7 +4,7 @@
     border-radius: 10px;
 }
 
-body{
+body {
     padding: 100px;
 }
 
@@ -28,15 +28,22 @@ body{
 .navbar ul {
     display: flex;
     list-style: none;
-    gap: 20px;
+    gap: 40px;
     padding: 10px;
+    right: 20px;
+    position: relative;
+}
 
+.navbar li {
+    border-radius: 5px;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+    font-size: 18px;
 }
 
 .navbar li:hover {
     transform: scale(1.1);
+    text-shadow: 1px 1px 3px rgba(0, 153, 255, 1);
 }
-
 
 
 .navbar a {
@@ -49,6 +56,7 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
+
 }
 
 .login_containor h1 {
@@ -75,6 +83,7 @@ body{
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    
 }
 
 input {
@@ -84,7 +93,7 @@ input {
     width: 85%;
     margin: 20px;
     border-radius: 10px;
-
+    box-sizing: 70px;
 }
 
 input[type="submit"] {
@@ -126,4 +135,40 @@ a.change:hover {
     color: rgb(0, 0, 255);
     font-size: 16px;
     cursor: pointer;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+
+.input-box input {
+    width: 70%;
+    padding: 12px 45px 12px 15px;
+    background: rgba(2, 11, 45, 0.6);
+    border: 1px solid rgba(0, 195, 255, 0.3);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+
+.input-box input:focus,
+input:hover {
+    border-color: #00c3ff;
+    box-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
+}
+
+
+.input-box i {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #93c5fd;
+    font-size: 18px;
 }

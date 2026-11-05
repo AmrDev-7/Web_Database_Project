@@ -40,6 +40,8 @@ button {
 
 button:hover {
     transform: scale(1.05);
+    border-color: #00c3ff;
+    box-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
 }
 
 .intro-head {

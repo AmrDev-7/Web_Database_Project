@@ -7,6 +7,7 @@
     <title>Football League</title>
     <link rel="stylesheet" href="CSS/style.css">
     <script src="JS/main.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body class="login_body">
@@ -16,13 +17,23 @@
         <form action="home.html">
             <fieldset class="login_fieldset">
                 <h1>Login</h1>
+
                 <label for="name"><b>Name</b></label>
-                <input type="text" name="name" id=""> <br>
+                <div class="input-box">
+                    <input type="text" name="name" id=""> <br>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
                 <label for="password"><b>password</b></label>
-                <input type="password" name="password" id=""> <br>
+                <div class="input-box">
+                    <input type="password" name="password" id=""> <br>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
                 <div class="buttons-container">
                     <input type="submit" value="Login">
                 </div>
+
                 <label for="register"><b>Don't have an account? <a class="change"
                             href="/Football_Project/register.html">register</a>
                     </b></label>

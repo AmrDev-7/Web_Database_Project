@@ -7,6 +7,7 @@
     <title>Football League</title>
     <link rel="stylesheet" href="CSS/Style.css">
     <script src="JS/main.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body class="register_body">
@@ -15,14 +16,27 @@
         <form action="home.html">
             <fieldset class="register_fieldset">
                 <h1>Register</h1>
-                <label for="name">Name</label>
-                <input type="text" name="name" id=""> <br>
-                <label for="email">Email</label>
-                <input type="email" name="email" id=""> <br>
-                <label for="password">password</label>
-                <input type="password" name="password" id=""> <br>
+
+                <label for="name"><b>Name</b></label>
+                <div class="input-box">
+                    <input type="text" name="name" id=""> <br>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <label for="email"><b>Email</b></label>
+                <div class="input-box">
+                    <input type="email" name="email" id=""> <br>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <label for="password"><b>Password</b></label>
+                <div class="input-box">
+                    <input type="password" name="password" id=""> <br>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
                 <div class="buttons-container">
-                    <input type="submit" value="register">
+                    <input type="submit" value="Register">
                     <!-- <input type="submit" value="I have Account"> -->
                 </div>
                 <label for="Register"><b>Already have an account? <a class="change"
