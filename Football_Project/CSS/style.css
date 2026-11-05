@@ -4,6 +4,9 @@
     border-radius: 10px;
 }
 
+body{
+    padding: 100px;
+}
 
 .navbar {
     display: flex;
@@ -14,6 +17,12 @@
     background-size: cover;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
     border-radius: 10px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
 }
 
 .navbar ul {
@@ -21,7 +30,14 @@
     list-style: none;
     gap: 20px;
     padding: 10px;
+
 }
+
+.navbar li:hover {
+    transform: scale(1.1);
+}
+
+
 
 .navbar a {
     text-decoration: none;
@@ -41,7 +57,8 @@
     justify-content: center;
 }
 
-.login_fieldset , .register_fieldset {
+.login_fieldset,
+.register_fieldset {
     border: none;
     padding: 30px;
     background-color: white;
@@ -51,8 +68,9 @@
     border-radius: 10px;
 }
 
-.login_body , .register_body {
-    background-image: url("/Football_Project/images/background.jpg");
+.login_body,
+.register_body {
+    background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("/Football_Project/images/background.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -79,6 +97,11 @@ input[type="submit"] {
     width: 90%;
     font-weight: bold;
     font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+input[type="submit"]:hover {
+    transform: scale(1.1);
 }
 
 .buttons-container {
@@ -90,10 +113,17 @@ input[type="submit"] {
 label {
     color: white;
 }
+
 .change {
     color: white;
     font-size: 14px;
     margin-top: 10px;
     font-style: italic;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
 
+a.change:hover {
+    color: rgb(0, 0, 255);
+    font-size: 16px;
+    cursor: pointer;
 }

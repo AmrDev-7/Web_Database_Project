@@ -1,4 +1,139 @@
-.body {
-    background-image: url("/Football_Project/images/background.jpg");
+body {
+    background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("/Football_Project/images/H_or_LBackground.jpg");
+    background-position: center;
     background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #ffffff;
+    /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  */
+}
+
+
+
+
+h1,
+h2 {
+    color: #ffffff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+p {
+    color: #d1d5db;
+    line-height: 1.4;
+    font-size: 18px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+button {
+    background-image: url("/Football_Project/images/navbar_background.jpg");
+    background-size: cover;
+    color: white;
+    border: none;
+    padding: 12px 50px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+    font-size: 18px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border-radius: 10px;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.intro-head {
+    display: flex;
+    justify-content: center;
+}
+
+.intro-text {
+    display: flex;
+    justify-content: center;
+}
+
+.GoalsMode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 900px;
+
+    margin: 0 auto;
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+.GoalsModeText {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-left: 40px;
+
+}
+
+.GoalsMode img {
+    width: 400px;
+    height: 400px;
+    border-radius: 10px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.AssistsMode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 900px;
+
+    margin: 0 auto;
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+.AssistsModeText {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-right: 40px;
+}
+
+.AssistsMode img {
+    width: 400px;
+    height: 400px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.FantasyPriceMode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 900px;
+
+    margin: 0 auto;
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+.FantasyPriceModeText {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-left: 40px;
+}
+
+.FantasyPriceMode img {
+    width: 400px;
+    height: 400px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
