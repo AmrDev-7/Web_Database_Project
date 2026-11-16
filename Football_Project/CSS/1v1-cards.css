@@ -1,0 +1,222 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body {
+  color: white;
+  background: url("/Football_Project/stadium.png") center / cover fixed;
+}
+
+main {
+  padding: 30px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 30px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* hena hy show el stadium  */
+
+.pitch {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 75px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.18), transparent 60%),
+    repeating-linear-gradient(0deg, #12361d 0 70px, #0e2c18 70px 140px);
+}
+
+.line {
+  display: flex;
+  justify-content: space-around;
+}
+
+.slot {
+  position: relative;
+  width: 100px;
+  aspect-ratio: 5 / 7;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  background: linear-gradient(160deg, #2b2b2f, #08080a);
+  border: 2px solid #8a8f98;
+  border-radius: 12px 12px 50px 50px;
+}
+
+.slot::before {
+  content: "";
+  position: absolute;
+  top: 16%;
+  left: 33%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #000;
+  opacity: 0.7;
+}
+
+.slot::after {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 18%;
+  width: 64%;
+  height: 28%;
+  border-radius: 50% 50% 0 0;
+  background: #000;
+  opacity: 0.7;
+}
+
+#pitch-view .slot {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#pitch-view .slot:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- View 2: the stage ---------- */
+
+body.stage-mode {
+  background:
+    conic-gradient(from 0deg at 50% -5%,
+      transparent 0deg 150deg,
+      rgba(255, 255, 255, 0.12) 158deg, transparent 168deg 172deg,
+      rgba(255, 255, 255, 0.09) 180deg, transparent 188deg 192deg,
+      rgba(255, 255, 255, 0.12) 202deg, transparent 210deg 360deg),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.25), transparent 55%),
+    radial-gradient(ellipse at 50% 0%, #1d1d26, #050507 75%);
+  background-attachment: fixed;
+}
+
+body.stage-mode::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+  background: radial-gradient(circle, #fff 2px, transparent 3px) 0 0 / 28px 20px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+}
+
+#stage-view {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#back-btn {
+  align-self: flex-start;
+  margin-bottom: 20px;
+  padding: 8px 18px;
+  color: white;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+#back-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.choices {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 35px;
+  margin-bottom: 30px;
+}
+
+.choice {
+  width: 130px;
+  background: linear-gradient(160deg, #1a1a1f, #050507);
+  border-color: var(--glow);
+  box-shadow: 0 0 25px var(--glow), inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.gold {
+  --glow: #ffc233;
+}
+
+.red {
+  --glow: #ff3b30;
+  transform: translateY(-35px);
+}
+
+.purple {
+  --glow: #a24bff;
+}
+
+.selected {
+  width: 190px;
+  font-size: 28px;
+  padding-bottom: 18px;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.35);
+}
+
+.pedestal {
+  width: 360px;
+  max-width: 90%;
+  height: 70px;
+  margin-top: -40px;
+  border: 2px solid #777;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #3a3a42, #111 70%);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.35), 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 500px) {
+  .slot {
+    width: 64px;
+    font-size: 12px;
+  }
+
+  .choices {
+    gap: 20px;
+  }
+
+  .choice {
+    width: 80px;
+  }
+
+  .selected {
+    width: 130px;
+    font-size: 22px;
+  }
+
+  .pedestal {
+    width: 240px;
+    height: 50px;
+  }
+}

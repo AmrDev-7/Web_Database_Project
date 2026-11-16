@@ -2,25 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>1v1 Cards</title>
-  <link rel="stylesheet" href="1v1-cards.css">
   <link rel="stylesheet" href="/Football_Project/CSS/style.css">
-<link rel="stylesheet" href="/Football_Project/CSS/1v1-cards.css">
-<script src="/Football_Project/JS/main.js"></script>
+  <link rel="stylesheet" href="/Football_Project/CSS/1v1-cards.css">
+  <script src="/Football_Project/JS/main.js" defer></script>
+  <script src="/Football_Project/JS/1v1-cards.js" defer></script>
 </head>
+
 <body>
-  <div class="positions">
-      <div class="position">Goalkeeper</div>
-      <div class="position">Left Back</div>
-      <div class="position">Center Back 1</div>
-      <div class="position">Center Back 2</div>
-      <div class="position">Right Back</div>
-      <div class="position">Midfielder 1</div>
-      <div class="position">Midfielder 2</div>
-      <div class="position">Midfielder 3</div>
-      <div class="position">Left Wing</div>
-      <div class="position">Striker</div>
-      <div class="position">Right Wing</div>
-    </div>
+
+  <div id="navbar"></div>
+
+  <main>
+
+    <!-- View 1: the pitch with the 11 positions -->
+    <section id="pitch-view">
+      <h1>1v1 Cards</h1>
+
+      <div class="pitch">
+
+        <div class="line">
+          <div class="slot">LW</div>
+          <div class="slot">ST</div>
+          <div class="slot">RW</div>
+        </div>
+
+        <div class="line">
+          <div class="slot">CM</div>
+          <div class="slot">CAM</div>
+          <div class="slot">CM</div>
+        </div>
+
+        <div class="line">
+          <div class="slot">LB</div>
+          <div class="slot">CB</div>
+          <div class="slot">CB</div>
+          <div class="slot">RB</div>
+        </div>
+
+        <div class="line">
+          <div class="slot">GK</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- View 2: the stage, shown after clicking a position -->
+    <section id="stage-view" class="hidden">
+      <button id="back-btn">&larr; Back to pitch</button>
+
+      <div class="choices">
+        <div class="slot choice gold"></div>
+        <div class="slot choice red"></div>
+        <div class="slot choice purple"></div>
+      </div>
+
+      <div id="selected-card" class="slot selected"></div>
+      <div class="pedestal"></div>
+    </section>
+
+  </main>
+
 </body>
 </html>
