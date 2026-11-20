@@ -1,0 +1,70 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+body {
+    min-height: 100vh;
+    padding: 20px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("https://png.pngtree.com/thumb_back/fw800/background/20260613/pngtree-epic-football-stadium-background-at-sunset-professional-soccer-arena-scene-sports-image_21920449.webp");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.pitch {
+    width: 60%;
+    height: 90vh;
+    padding-top: 20px;
+    padding-left: 15px;
+    padding-right: 15px;
+    background-image: url("../images/pitch2.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 2px solid white;
+    border-radius: 14px;
+}
+.pos {
+    width: 100%;
+    margin-bottom: 30px;
+}
+.card {
+    width: 135px;
+    height: 125px;
+    padding-top: 38px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M8 11 Q50 1 92 11 Q96 12 96 16 L96 102 Q96 107 91 109 L53 125 Q50 127 47 125 L9 109 Q4 107 4 102 L4 16 Q4 12 8 11 Z' fill='%23112413' fill-opacity='0.88' stroke='%238d9e90' stroke-width='2.5'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+.card:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M8 11 Q50 1 92 11 Q96 12 96 16 L96 102 Q96 107 91 109 L53 125 Q50 127 47 125 L9 109 Q4 107 4 102 L4 16 Q4 12 8 11 Z' fill='%231c3820' fill-opacity='0.95' stroke='%23ffd700' stroke-width='2.5'/%3E%3C/svg%3E");
+}
+.take {
+    color: #d6e3d9;
+    font-size: 52px;
+    line-height: 46px;
+    margin-bottom: 10px;
+}
+.name {
+    color: #e2ede4;
+    font-size: 19px;
+    font-weight: bold;
+}
+.posP {
+    width: 70px;
+    background-color: #2f3336;
+    border-bottom: 3px solid #141719;
+    border-radius: 50%;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    margin-top: 5px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
