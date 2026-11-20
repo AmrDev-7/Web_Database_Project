@@ -6,8 +6,13 @@
 } */
 
 body {
+  background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)) ,url("/Football_Project/images/stadium.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
   color: white;
-  background: url("/Football_Project/images/stadium.png") center / cover fixed;
+  
 }
 
 main {

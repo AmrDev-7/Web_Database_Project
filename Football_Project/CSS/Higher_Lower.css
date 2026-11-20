@@ -38,7 +38,7 @@ button {
     border-radius: 10px;
 }
 
-button:hover {
+.PlayButton:hover {
     transform: scale(1.05);
     border-color: #00c3ff;
     box-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
@@ -138,4 +138,242 @@ button:hover {
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
     border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* GamePLayCSS */
+
+.hidden {
+    display: none !important;
+}
+
+.GamePlay {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.GameHeader {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.ScoreBox {
+    display: flex;
+    gap: 25px;
+}
+
+.GameArena {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.PlayerCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.PlayerImg {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.StatBox,
+.GusssButton {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.VsBadge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.BackBtn {
+    margin-top: 25px;
+}
+
+.GameOverModal {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ModalContent {
+    width: 400px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Design */
+
+.GameHeader {
+    padding: 15px 30px;
+    background: rgba(8, 25, 70, 0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+.ScoreBox {
+    font-size: 20px;
+    color: #d1d5db;
+}
+
+.ScoreBox strong {
+    color: #00c3ff;
+    font-size: 22px;
+}
+
+.PlayerCard {
+    background: linear-gradient(160deg, rgba(10, 32, 84, 0.75), rgba(5, 15, 45, 0.9));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6)0 0 20px rgba(0, 195, 255, 0.2);
+}
+
+.PlayerImg {
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    background-color: rgba(5, 15, 45, 0.8);
+}
+
+.PlayerCard h3 {
+    font-size: 28px;
+    color: #ffffff;
+    margin: 5px 0;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.PlayerClub {
+    font-size: 17px;
+    color: #a9c4eb;
+    margin: 0 0 15px;
+}
+
+.StatValue {
+    font-size: 56px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(0, 195, 255, 0.85);
+}
+
+.StatLabel {
+    font-size: 18px;
+    color: #d1d5db;
+}
+
+.VsBadge {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(0, 195, 255, 0.85);
+}
+
+.HigherBtn,
+.LowerBtn {
+    width: 230px;
+    padding: 12px 25px;
+    border-radius: 50px;
+}
+
+.HigherBtn {
+    background-image: linear-gradient(135deg, #0077b6, #00b4d8);
+    border-color: #72e6ff;
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.5);
+}
+
+.LowerBtn {
+    background-image: linear-gradient(135deg, #8b0e20, #c9182b);
+    border-color: #ff6b7a;
+    box-shadow: 0 0 10px rgba(201, 24, 43, 0.5);
+}
+
+.LowerBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(255, 107, 122, 0.8);
+}
+
+.HigherBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(3, 209, 250, 0.8);
+}
+
+.BackBtn {
+    background-image: none;
+    background-color: rgba(8, 25, 70, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 28px;
+    font-size: 16px;
+}
+
+.BackBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.GameOverModal {
+    background: rgba(3, 10, 30, 0.8);
+    backdrop-filter: blur(6px);
+    z-index: 1000px;
+}
+
+.ModalContent {
+    background: linear-gradient(160deg, #0b215c, #050f2d);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 15px;
+    box-shadow: 0 0 35px rgba(0, 195, 255, 0.4);
+    text-align: center;
+}
+
+.ModalContent h2 {
+    font-size: 50px;
+    color: #c9182b;
+    text-shadow: 0 0 10 rgba(0, 0, 0, 0.7);
+    margin: 0;
+}
+
+.FinalScores {
+    display: flex;
+    gap: 30;
+    font-size: 20px;
+}
+
+.FinalScores strong {
+    font-size: 24px;
+    color: #00c3ff;
 }
