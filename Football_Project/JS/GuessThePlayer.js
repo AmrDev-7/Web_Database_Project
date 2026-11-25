@@ -51,7 +51,7 @@ function showQuestion() {
         "Score: " + score;
 
     document.getElementById("playerPhoto").src =
-        players[currentQuestion].image;
+        "images/" + players[currentQuestion].image;
 
     for (let i = 0; i < 4; i++) {
 
