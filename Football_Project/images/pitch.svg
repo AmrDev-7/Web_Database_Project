@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="670" viewBox="0 0 1000 730" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="stadiumLight" cx="0.5" cy="0.45" r="0.72">
+      <stop offset="0" stop-color="#33993b" />
+      <stop offset="0.55" stop-color="#1e6b25" />
+      <stop offset="0.88" stop-color="#114516" />
+      <stop offset="1" stop-color="#09290c" />
+    </radialGradient>
+    <radialGradient id="cornerGlow1" cx="0" cy="0" r="0.55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cornerGlow2" cx="1" cy="0" r="0.55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grassStripes" width="1000" height="122" patternUnits="userSpaceOnUse">
+      <rect width="1000" height="61" fill="#000000" fill-opacity="0.12" />
+      <rect y="61" width="1000" height="61" fill="#ffffff" fill-opacity="0.05" />
+    </pattern>
+    <pattern id="crossMow" width="166" height="730" patternUnits="userSpaceOnUse">
+      <rect width="83" height="730" fill="#000000" fill-opacity="0.04" />
+      <rect x="83" width="83" height="730" fill="#ffffff" fill-opacity="0.025" />
+    </pattern>
+    <pattern id="netPattern" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 0 L7 7 M7 0 L0 7" stroke="#e6f2ea" stroke-width="0.8" stroke-opacity="0.5" />
+    </pattern>
+  </defs>
+  <rect width="1000" height="730" fill="#0b2e0f" />
+  <rect x="16" y="14" width="968" height="702" rx="8" fill="url(#stadiumLight)" />
+  <rect x="16" y="14" width="968" height="702" rx="8" fill="url(#grassStripes)" />
+  <rect x="16" y="14" width="968" height="702" rx="8" fill="url(#crossMow)" />
+  <rect x="16" y="14" width="968" height="702" rx="8" fill="url(#cornerGlow1)" />
+  <rect x="16" y="14" width="968" height="702" rx="8" fill="url(#cornerGlow2)" />
+  <ellipse cx="500" cy="48" rx="70" ry="14" fill="#3a2f1d" fill-opacity="0.22" />
+  <ellipse cx="500" cy="682" rx="70" ry="14" fill="#3a2f1d" fill-opacity="0.22" />
+  <rect x="438" y="8" width="124" height="24" fill="url(#netPattern)" stroke="#ffffff" stroke-width="3" stroke-opacity="0.9" />
+  <rect x="438" y="698" width="124" height="24" fill="url(#netPattern)" stroke="#ffffff" stroke-width="3" stroke-opacity="0.9" />
+  <g stroke="#ffffff" stroke-width="3.2" fill="none" stroke-opacity="0.88">
+    <rect x="40" y="32" width="920" height="666" />
+    <line x1="40" y1="365" x2="960" y2="365" />
+    <circle cx="500" cy="365" r="88" />
+    <rect x="268" y="32" width="464" height="140" />
+    <rect x="388" y="32" width="224" height="54" />
+    <path d="M425 172 A88 88 0 0 0 575 172" />
+    <rect x="268" y="558" width="464" height="140" />
+    <rect x="388" y="644" width="224" height="54" />
+    <path d="M425 558 A88 88 0 0 1 575 558" />
+    <path d="M62 32 A22 22 0 0 1 40 54" />
+    <path d="M960 54 A22 22 0 0 1 938 32" />
+    <path d="M938 698 A22 22 0 0 1 960 676" />
+    <path d="M40 676 A22 22 0 0 1 62 698" />
+  </g>
+  <circle cx="500" cy="365" r="5.5" fill="#ffffff" fill-opacity="0.92" />
+  <circle cx="500" cy="128" r="4.5" fill="#ffffff" fill-opacity="0.92" />
+  <circle cx="500" cy="602" r="4.5" fill="#ffffff" fill-opacity="0.92" />
+</svg>

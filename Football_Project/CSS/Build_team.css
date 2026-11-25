@@ -1,4 +1,4 @@
-*{
+* {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
@@ -11,13 +11,13 @@ body {
     background-position: center;
     background-attachment: fixed;
 }
-.allside{
+.allside {
     width: 100%;
 }
-.left{
+.left {
     width: 80%;
 }
-.right{
+.right {
     width: 20%;
 }
 .pitch {
@@ -26,7 +26,7 @@ body {
     padding-top: 20px;
     padding-left: 15px;
     padding-right: 15px;
-    background-image: url("../images/pitch2.png");
+    background-image: url("../images/pitch.svg");
     background-size: 100% 100%;
     background-repeat: no-repeat;
     border: 2px solid white;
@@ -77,9 +77,9 @@ body {
     margin-right: auto;
     text-align: center;
 }
-.boerd{
-    width:90%;
-    height:90vh;
+.boerd {
+    width: 90%;
+    height: 90vh;
     padding-top: 20px;
     padding-left: 15px;
     padding-right: 15px;
@@ -89,19 +89,19 @@ body {
     color: white;
     opacity: 0.95;
 }
-.ratboerd{
+.ratboerd {
     background-color: #0d1117;
     border: 2px solid #4f5b66;
     padding-top: 15px;
     padding-bottom: 10px;
     margin-bottom: 16px;
 }
-.lab{
-    font-size: 14px;
+.lab {
+    font-size: 13px;
     color: #c9d1d9;
-    margin-bottom: 40px;
+    margin-bottom: 4px;
 }
-.chooseboerd{
+.chooseboerd {
     background-color: #0d1117;
     border: 2px solid #4f5b66;
     padding-top: 12px;
@@ -110,7 +110,7 @@ body {
     padding-right: 10px;
     margin-bottom: 16px;
 }
-.chooseplayer{
+.chooseplayer {
     font-size: 15px;
     color: white;
     background-color: #161b22;
@@ -119,27 +119,26 @@ body {
     margin-bottom: 14px;
     border: 2px solid #ffffff;
 }
-.pick{
+.pick {
     width: 115px;
-    height: 85px;
-    padding-top: 42px;
+    height: 75px;
+    padding-top: 22px;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     text-align: center;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M8 11 Q50 1 92 11 Q96 12 96 16 L96 102 Q96 107 91 109 L53 125 Q50 127 47 125 L9 109 Q4 107 4 102 L4 16 Q4 12 8 11 Z' fill='%23212830' fill-opacity='0.95' stroke='%238a96a3' stroke-width='2.5'/%3E%3C/svg%3E");
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    cursor: pointer;
 }
 .pick:hover {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M8 11 Q50 1 92 11 Q96 12 96 16 L96 102 Q96 107 91 109 L53 125 Q50 127 47 125 L9 109 Q4 107 4 102 L4 16 Q4 12 8 11 Z' fill='%232d3742' fill-opacity='1' stroke='%23ffd700' stroke-width='2.5'/%3E%3C/svg%3E");
 }
-.pickp{
+.pickp {
     font-size: 13px;
     color: white;
 }
-.reset{
+.reset {
     width: 100%;
     padding-top: 6px;
     padding-bottom: 6px;
@@ -148,7 +147,95 @@ body {
     border: 2px solid #8a96a3;
     font-size: 15px;
 }
-.reset:hover{
+.reset:hover {
     background-color: #da3633;
     border: 2px solid white;
+}
+.ratNum {
+    font-size: 28px;
+    color: #3fb950;
+    margin-bottom: 8px;
+}
+.targetNum {
+    font-size: 28px;
+    color: #ffd700;
+}
+.pickRate {
+    font-size: 22px;
+    color: #ffd700;
+    margin-bottom: 4px;
+}
+.passBtn {
+    width: 100%;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin-top: 4px;
+    background-color: #9e6a03;
+    color: white;
+    border: 2px solid #ffd700;
+    font-size: 14px;
+    display: none;
+}
+.passBtn:hover {
+    background-color: #bb8009;
+    border: 2px solid white;
+}
+.card {
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.pick {
+    cursor: pointer;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+.pickActive {
+    width: 115px;
+    height: 75px;
+    padding-top: 22px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 10px;
+    text-align: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M8 11 Q50 1 92 11 Q96 12 96 16 L96 102 Q96 107 91 109 L53 125 Q50 127 47 125 L9 109 Q4 107 4 102 L4 16 Q4 12 8 11 Z' fill='%23332b14' fill-opacity='1' stroke='%23ffd700' stroke-width='4'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.pickDim {
+    width: 115px;
+    height: 75px;
+    padding-top: 22px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 10px;
+    text-align: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M8 11 Q50 1 92 11 Q96 12 96 16 L96 102 Q96 107 91 109 L53 125 Q50 127 47 125 L9 109 Q4 107 4 102 L4 16 Q4 12 8 11 Z' fill='%23212830' fill-opacity='0.95' stroke='%238a96a3' stroke-width='2.5'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    opacity: 0.4;
+}
+
+.cardTarget {
+    width: 135px;
+    height: 125px;
+    padding-top: 38px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M8 11 Q50 1 92 11 Q96 12 96 16 L96 102 Q96 107 91 109 L53 125 Q50 127 47 125 L9 109 Q4 107 4 102 L4 16 Q4 12 8 11 Z' fill='%230a2e42' fill-opacity='0.96' stroke='%2300bfff' stroke-width='4'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.cardFilled {
+    width: 135px;
+    height: 125px;
+    padding-top: 38px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M8 11 Q50 1 92 11 Q96 12 96 16 L96 102 Q96 107 91 109 L53 125 Q50 127 47 125 L9 109 Q4 107 4 102 L4 16 Q4 12 8 11 Z' fill='%23162b19' fill-opacity='0.96' stroke='%23ffd700' stroke-width='3'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
 }
