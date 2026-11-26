@@ -4,9 +4,15 @@
   box-sizing: border-box;
 }
 
+#navbar,
+#navbar * {
+  box-sizing: content-box;
+}
+
 body {
   color: white;
-  background: url("/Football_Project/stadium.png") center / cover fixed;
+  background: center / cover fixed;
+  background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("/Football_Project/images/stadium.jpg");
 }
 
 main {
@@ -313,12 +319,47 @@ body.stage-mode {
   font-size: 22px;
   color: #ffc233;
 }
-#result-text { font-size: 64px; }
-#result-text.won { color: #3fcf6a; }
-#result-text.lost { color: #ff3b30; }
-#again-btn { margin-bottom: 30px; padding: 14px 40px; font-size: 20px; font-weight: bold; color: #08210f; background: #3fcf6a; border: 2px solid white; border-radius: 30px; box-shadow: 0 0 20px #3fcf6a; cursor: pointer; }
-#again-btn:hover { background: #5ee687; transform: scale(1.05); }
-.verdict { font-size: 12px; margin-top: 6px; }
-.full.winner { border-color: #3fcf6a; box-shadow: 0 0 20px #3fcf6a; }
-.full.loser { opacity: 0.4; }
 
+#result-text {
+  font-size: 64px;
+}
+
+#result-text.won {
+  color: #3fcf6a;
+}
+
+#result-text.lost {
+  color: #ff3b30;
+}
+
+#again-btn {
+  margin-bottom: 30px;
+  padding: 14px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #08210f;
+  background: #3fcf6a;
+  border: 2px solid white;
+  border-radius: 30px;
+  box-shadow: 0 0 20px #3fcf6a;
+  cursor: pointer;
+}
+
+#again-btn:hover {
+  background: #5ee687;
+  transform: scale(1.05);
+}
+
+.verdict {
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.full.winner {
+  border-color: #3fcf6a;
+  box-shadow: 0 0 20px #3fcf6a;
+}
+
+.full.loser {
+  opacity: 0.4;
+}

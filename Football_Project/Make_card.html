@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- لو التيم عامل ملف CSS مشترك للـ navbar اربطه هنا -->
-    <!-- <link rel="stylesheet" href="CSS/navbar.css"> -->
+
     <link rel="stylesheet" href="CSS/make_card.css">
+    <link rel="stylesheet" href="CSS/style.css">
     <title>Make Your Card</title>
 </head>
+
 <body>
 
-    <!-- مكان الـ Navbar المشترك بتاع التيم -->
+
     <div id="navbar"></div>
 
-    <!-- الهيدر -->
+
     <div class="header">
         <h1>Make Your Pro Card</h1>
         <p>Click any stat, name, or photo to customize — or try your luck with Random Card!</p>
     </div>
 
-    <!-- الكارت -->
+
     <div class="card-template" id="card-to-download">
         <img src="images/card.png" alt="Card Template" class="bg-img">
 
@@ -47,13 +49,13 @@
         </div>
     </div>
 
-    <!-- أزرار التحكم (لعبة الحظ + التحميل) -->
+
     <div class="actions-box">
         <button type="button" id="random-btn">Random Card</button>
         <button type="button" id="download-btn">Download Card</button>
     </div>
 
-    <!-- تعليمات سريعة -->
+
     <div class="tips-box">
         <h3>How to play & customize:</h3>
         <ul>
@@ -63,10 +65,10 @@
         </ul>
     </div>
 
-    <!-- مكتبة التحميل + ملفات الجافاسكريبت -->
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <!-- لو التيم عامل ملف JS بيشغل الـ navbar اربطه هنا -->
-    <!-- <script src="JS/navbar.js"></script> -->
+    <script src="JS/main.js"></script>
     <script src="JS/make_card.js"></script>
 </body>
+
 </html>

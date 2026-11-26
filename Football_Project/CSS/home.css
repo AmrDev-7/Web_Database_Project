@@ -1,100 +1,142 @@
-/* To Omar: delete it because it makes navbar size smaller ( from : Amr ) */
-/* * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-} */
-
 body {
-  background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)) ,url("/Football_Project/images/stadium.png");
-  background-repeat: no-repeat;
+  background-image: linear-gradient(rgba(5, 15, 45, 0.85), rgba(5, 15, 45, 0.92)), url("/Football_Project/images/Home.jpg");
   background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
   background-attachment: fixed;
-  color: white;
-  
+  color: #ffffff;
+}
+
+#navbar,
+#navbar * {
+    box-sizing: content-box;
 }
 
 main {
-  padding: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
   text-align: center;
 }
 
 h1 {
-  font-size: 32px;
-  margin-bottom: 14px;
+  font-size: 42px;
+  margin-bottom: 12px;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(0, 195, 255, 0.7);
 }
 
 .intro {
   max-width: 650px;
-  margin: 0 auto 20px;
+  margin: 0 auto 45px;
+  font-size: 19px;
+  color: #d1d5db;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+
+.game {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  margin-bottom: 45px;
 }
 
 
 .card {
+  width: 640px;
   display: flex;
-  max-width: max-content;
-  padding: 20px;
-  border-radius: 40px;
-  background: url(/Football_Project/images/dark\ football.jpg);
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  text-align: left;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(10, 32, 84, 0.8), rgba(5, 15, 45, 0.92));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  border-color: #00c3ff;
+  box-shadow: 0 10px 30px rgba(0, 195, 255, 0.25);
 }
 
 .card img {
-  width: 300px;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
 }
 
 .card h2 {
-  font-size: 40px;
-  margin-bottom: 18px;
+  font-size: 30px;
+  margin: 0 0 12px;
+  color: #ffffff;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
 }
 
 .card p {
-  font-size: large;
-  line-height: 1.4;
-  margin-bottom: 25px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #d1d5db;
+  margin: 0 0 22px;
+  word-break: break-word;
 }
 
-.play {
 
-  padding: 20px 10px;
-  background: #3f7d12;
-  color: white;
+.play {
+  display: inline-block;
+  padding: 12px 32px;
+  background-image: linear-gradient(135deg, #0077b6, #00b4d8);
+  color: #ffffff;
   text-decoration: none;
-  border-radius: 20px;
+  border: 1.5px solid #72e6ff;
+  border-radius: 50px;
+  font-size: 17px;
   font-weight: bold;
+  box-shadow: 0 0 12px rgba(0, 180, 216, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .play:hover {
-  background: #57a31b;
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(0, 195, 255, 0.85);
 }
 
-.game {
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-}
 
 .info {
-  max-width: 350px;
+  width: 340px;
   padding: 25px;
   text-align: left;
-  background-color: rgb(34, 29, 29);
-  border-radius: 50px;
+  border-radius: 18px;
+  background: rgba(8, 25, 70, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
 }
 
 .info h3 {
-  font-size: 40px;
-  margin-bottom: 20px;
+  font-size: 26px;
+  margin: 0 0 12px;
+  color: #00c3ff;
 }
 
 .info p {
+  font-size: 16px;
   line-height: 1.5;
-  margin-bottom: 20px;
+  color: #d1d5db;
+  margin: 0 0 15px;
 }
 
 .info ul {
   padding-left: 20px;
   line-height: 1.8;
+  color: #d1d5db;
+  margin: 0;
 }

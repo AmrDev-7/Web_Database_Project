@@ -1,8 +1,12 @@
-﻿
-* {
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+#navbar,
+#navbar * {
+    box-sizing: content-box;
 }
 
 body {
@@ -19,12 +23,14 @@ body {
 .game-container {
     width: 100%;
     max-width: 750px;
-    background: linear-gradient( 160deg, rgba(10, 32, 84, 0.9), rgba(5, 15, 45, 0.95) );
+    background: linear-gradient(160deg, rgba(10, 32, 84, 0.9), rgba(5, 15, 45, 0.95));
     padding: 35px;
     border-radius: 20px;
     text-align: center;
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+
+    margin-top: 70px;
 }
 
 h1 {
@@ -35,7 +41,7 @@ h1 {
     text-shadow: 0 0 12px rgba(0, 195, 255, 0.7);
 }
 
-.game-container > p {
+.game-container>p {
     color: #d1d5db;
     margin-bottom: 25px;
     font-size: 17px;
@@ -52,11 +58,11 @@ h1 {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
-    .game-info p {
-        font-size: 18px;
-        font-weight: bold;
-        color: #d1d5db;
-    }
+.game-info p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #d1d5db;
+}
 
 .player-section h2 {
     font-size: 23px;
@@ -89,29 +95,29 @@ h1 {
     margin-top: 25px;
 }
 
-    #options button {
-        background-image: linear-gradient(135deg, #0077b6, #00b4d8);
-        color: white;
-        border: 1px solid #72e6ff;
-        padding: 16px;
-        border-radius: 10px;
-        font-size: 17px;
-        font-weight: bold;
-        cursor: pointer;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-        transition: 0.3s;
-    }
+#options button {
+    background-image: linear-gradient(135deg, #0077b6, #00b4d8);
+    color: white;
+    border: 1px solid #72e6ff;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+}
 
-        #options button:hover:not(:disabled) {
-            transform: scale(1.05);
-            box-shadow: 0 0 15px rgba(0, 195, 255, 0.8);
-            background-image: linear-gradient(135deg, #00b4d8, #0077b6);
-        }
+#options button:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 195, 255, 0.8);
+    background-image: linear-gradient(135deg, #00b4d8, #0077b6);
+}
 
-        #options button:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
+#options button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
 
 #result {
     font-size: 20px;
@@ -134,11 +140,11 @@ h1 {
     transition: 0.3s;
 }
 
-    #nextButton:hover,
-    #restartButton:hover {
-        transform: scale(1.05);
-        box-shadow: 0 0 15px rgba(0, 195, 255, 0.8);
-    }
+#nextButton:hover,
+#restartButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 195, 255, 0.8);
+}
 
 #finalScore {
     color: #00c3ff;
