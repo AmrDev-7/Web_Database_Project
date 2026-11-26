@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/Football_Project/CSS/style.css">
   <link rel="stylesheet" href="/Football_Project/CSS/1v1-cards.css">
   <script src="/Football_Project/JS/main.js" defer></script>
+  <script src="/Football_Project/JS/players.js" defer></script>
   <script src="/Football_Project/JS/1v1-cards.js" defer></script>
 </head>
 
@@ -16,41 +17,36 @@
 
   <main>
 
-    <!-- View 1: the pitch with the 11 positions -->
     <section id="pitch-view">
       <h1>1v1 Cards</h1>
+      <p class="note">Click a position to pick your player. <span id="progress">Picked 0 / 11</span></p>
 
       <div class="pitch">
-
         <div class="line">
-          <div class="slot">LW</div>
-          <div class="slot">ST</div>
-          <div class="slot">RW</div>
+          <div class="slot" data-pos="LW">LW</div>
+          <div class="slot" data-pos="ST">ST</div>
+          <div class="slot" data-pos="RW">RW</div>
         </div>
-
         <div class="line">
-          <div class="slot">CM</div>
-          <div class="slot">CAM</div>
-          <div class="slot">CM</div>
+          <div class="slot" data-pos="CM1">CM</div>
+          <div class="slot" data-pos="CAM">CAM</div>
+          <div class="slot" data-pos="CM2">CM</div>
         </div>
-
         <div class="line">
-          <div class="slot">LB</div>
-          <div class="slot">CB</div>
-          <div class="slot">CB</div>
-          <div class="slot">RB</div>
+          <div class="slot" data-pos="LB">LB</div>
+          <div class="slot" data-pos="CB1">CB</div>
+          <div class="slot" data-pos="CB2">CB</div>
+          <div class="slot" data-pos="RB">RB</div>
         </div>
-
         <div class="line">
-          <div class="slot">GK</div>
+          <div class="slot" data-pos="GK">GK</div>
         </div>
-
       </div>
     </section>
 
-    <!-- View 2: the stage, shown after clicking a position -->
     <section id="stage-view" class="hidden">
-      <button id="back-btn">&larr; Back to pitch</button>
+      <button id="back-btn" class="pill-btn">&larr; back to pitch</button>
+      <p id="stage-msg"></p>
 
       <div class="choices">
         <div class="slot choice gold"></div>
@@ -60,6 +56,21 @@
 
       <div id="selected-card" class="slot selected"></div>
       <div class="pedestal"></div>
+    </section>
+
+    <section id="results-view" class="hidden">
+      <h1>Match Result</h1>
+      <h2 id="result-text"></h2>
+      <p id="result-score"></p>
+
+      <div class="result-head">
+        <span>You</span>
+        <span></span>
+        <span>Bot</span>
+      </div>
+      <div id="result-list"></div>
+
+      <button id="again-btn" class="pill-btn">Try again</button>
     </section>
 
   </main>
