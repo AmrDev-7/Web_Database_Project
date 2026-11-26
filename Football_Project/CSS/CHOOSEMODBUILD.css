@@ -7,11 +7,11 @@
 #navbar,
 #navbar * {
     box-sizing: content-box;
-    margin: 100px;
 }
 
 body {
     padding: 20px;
+    margin-top: 70px;
     background-image: linear-gradient(rgba(5, 10, 18, 0.72), rgba(5, 10, 18, 0.88)), url("https://png.pngtree.com/thumb_back/fw800/background/20260613/pngtree-epic-football-stadium-background-at-sunset-professional-soccer-arena-scene-sports-image_21920449.webp");
     background-size: cover;
     background-position: center;
