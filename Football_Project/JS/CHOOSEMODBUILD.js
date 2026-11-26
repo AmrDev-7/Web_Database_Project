@@ -1,3 +1,15 @@
+function selectMode(mode) {
+    if (mode == "mystery") {
+        document.getElementById("modeMystery").checked = true;
+        document.getElementById("cardMystery").className = "modeCard modeSelected";
+        document.getElementById("cardNormal").className = "modeCard";
+    } else {
+        document.getElementById("modeNormal").checked = true;
+        document.getElementById("cardNormal").className = "modeCard modeSelected";
+        document.getElementById("cardMystery").className = "modeCard";
+    }
+}
+
 function startGame() {
     var mode = "";
     if (document.getElementById("modeMystery").checked) {
@@ -18,9 +30,7 @@ function startGame() {
         return;
     }
 
-    try {
-        localStorage.setItem("gameMode", mode);
-        localStorage.setItem("gameDifficulty", difficulty);
-    } catch (e) {}
-    window.location.href = "Build_team.html?mode=" + mode + "&difficulty=" + difficulty;
+    localStorage.setItem("gameMode", mode);
+    localStorage.setItem("gameDifficulty", difficulty);
+    window.location.href = "Build_team.html";
 }
