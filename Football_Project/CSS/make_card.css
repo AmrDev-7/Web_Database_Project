@@ -1,0 +1,231 @@
+/* خلفية الصفحة باللون الأزرق الغامق زي الـ Navbar */
+body {
+    background-color: #0f172a;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+/* الهيدر العلوي بلون أزرق متناسق */
+.header {
+    background-color: #1e293b;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-align: center;
+    border-bottom: 3px solid #d4af37;
+}
+
+.header h1 {
+    color: #f3d066;
+    font-size: 32px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px black;
+    margin: 0;
+}
+
+.header p {
+    color: #cbd5e1;
+    font-size: 15px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* حاوية الكارت */
+.card-template {
+    position: relative;
+    width: 320px;
+    height: 450px;
+    margin-top: 30px;
+    margin-bottom: 25px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #2b2109;
+    font-weight: bold;
+}
+
+.bg-img {
+    width: 100%;
+    height: 100%;
+}
+
+/* الخانات جوه الكارت */
+.card-template input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #2b2109;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+
+.card-template input:hover,
+.photo-area:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+}
+
+.rating {
+    position: absolute;
+    top: 65px;
+    left: 50px;
+    width: 60px;
+    font-size: 36px;
+}
+
+.position {
+    position: absolute;
+    top: 105px;
+    left: 52px;
+    width: 55px;
+    text-align: center;
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+/* مكان الصورة وزرار الحذف */
+.photo-wrapper {
+    position: absolute;
+    top: 55px;
+    right: 45px;
+    width: 140px;
+    height: 150px;
+}
+
+.photo-area {
+    width: 100%;
+    height: 100%;
+    border: 2px dashed #2b2109;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 13px;
+    color: #2b2109;
+    overflow: hidden;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.photo-area.has-photo {
+    border: none;
+}
+
+.photo-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#remove-photo-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background-color: black;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0.75;
+}
+
+#remove-photo-btn:hover {
+    background-color: red;
+    opacity: 1.0;
+}
+
+.player-name {
+    position: absolute;
+    top: 233px;
+    left: 35px;
+    width: 250px;
+    text-align: center;
+    font-size: 22px;
+    text-transform: uppercase;
+}
+
+.stats {
+    position: absolute;
+    top: 280px;
+    left: 55px;
+    width: 210px;
+    font-size: 16px;
+    columns: 2;
+}
+
+.stat-num {
+    width: 38px;
+    font-size: 16px;
+}
+
+/* أزرار التحكم تحت الكارت */
+.actions-box {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.actions-box button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 6px;
+    margin-right: 6px;
+    opacity: 0.9;
+}
+
+.actions-box button:hover {
+    opacity: 1.0;
+}
+
+#random-btn {
+    background-color: #1e293b;
+    color: #f3d066;
+    border: 2px solid #d4af37;
+}
+
+#random-btn:hover {
+    background-color: #334155;
+}
+
+#download-btn {
+    background-color: #d4af37;
+    color: #2b2109;
+    border: 2px solid #2b2109;
+}
+
+#download-btn:hover {
+    background-color: #f3d066;
+}
+
+/* صندوق التعليمات */
+.tips-box {
+    width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 40px;
+    background-color: #1e293b;
+    padding: 15px 25px;
+    border-left: 4px solid #d4af37;
+}
+
+.tips-box h3 {
+    color: #f3d066;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.tips-box ul {
+    list-style-type: square;
+    padding-left: 20px;
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.tips-box li {
+    margin-bottom: 6px;
+}
