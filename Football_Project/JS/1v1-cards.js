@@ -28,7 +28,7 @@ function shuffle(list) {
 function makeFace(player) {
   const img = document.createElement("img");
   img.className = "face";
-  img.src = "/Football_Project/images/players/" + player.photo + ".png";
+  img.src = "images/players/" + player.photo + ".png";
   img.alt = player.name;
   img.onerror = function () {
     img.remove();   

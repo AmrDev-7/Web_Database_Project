@@ -12,7 +12,7 @@
 body {
   color: white;
   background: center / cover fixed;
-  background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("/Football_Project/images/stadium.jpg");
+  background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("../images/stadium.jpg");
 }
 
 main {

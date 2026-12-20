@@ -1,13 +1,3 @@
-///////////////////////////////////////////////////
-// For show navbar in all pages 
-function returnResponse(response) {
-    return response.text();
-}
-function show_navbar(data) {
-    let nav = document.getElementById("navbar");
-    nav.innerHTML = data;
-}
-fetch("/Football_Project/navbar.html")
-    .then(returnResponse)
-    .then(show_navbar);
-///////////////////////////////////////////////////
+// Shared JavaScript for all pages.
+// The navbar used to be loaded here with fetch(); it is now added by PHP:
+// <?php include 'includes/navbar.php'; ?>  (lecture 11: include/require)

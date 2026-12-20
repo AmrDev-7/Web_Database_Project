@@ -1,7 +1,12 @@
-﻿<!DOCTYPE html>
+<?php
+require 'includes/auth.php';   // must be logged in -> gives $user_id, $username, $role
+require 'config/db.php';       // database connection -> $conn
+?>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <script src="JS/jquery-3.6.0.min.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -16,7 +21,7 @@
 </head>
 
 <body>
-    <div id="navbar"></div>
+    <?php include 'includes/navbar.php'; ?>
 
     <div class="game-container">
 

@@ -1,5 +1,5 @@
 body {
-  background-image: linear-gradient(rgba(5, 15, 45, 0.85), rgba(5, 15, 45, 0.92)), url("/Football_Project/images/Home.jpg");
+  background-image: linear-gradient(rgba(5, 15, 45, 0.85), rgba(5, 15, 45, 0.92)), url("../images/Home.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;

@@ -13,7 +13,7 @@ body {
     justify-content: space-between;
     align-items: center;
     /* background-color: darkblue; */
-    background-image: url(/Football_Project/images/navbar_background.jpg);
+    background-image: url(../images/navbar_background.jpg);
     background-size: cover;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
     border-radius: 10px;
@@ -71,14 +71,14 @@ body {
     padding: 30px;
     background-color: white;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
-    background-image: url(/Football_Project/images/navbar_background.jpg);
+    background-image: url(../images/navbar_background.jpg);
     background-size: cover;
     border-radius: 10px;
 }
 
 .login_body,
 .register_body {
-    background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("/Football_Project/images/background.jpg");
+    background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("../images/background.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -171,4 +171,11 @@ input:hover {
     transform: translateY(-50%);
     color: #93c5fd;
     font-size: 18px;
+}
+
+/* login error message (Login.php) */
+.login_error {
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-bottom: 10px;
 }

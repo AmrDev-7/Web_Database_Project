@@ -1,5 +1,5 @@
 body {
-    background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("/Football_Project/images/H_or_LBackground.jpg");
+    background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("../images/H_or_LBackground.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -24,7 +24,7 @@ p {
 }
 
 button {
-    background-image: url("/Football_Project/images/navbar_background.jpg");
+    background-image: url("../images/navbar_background.jpg");
     background-size: cover;
     color: white;
     border: none;

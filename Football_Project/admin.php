@@ -1,0 +1,43 @@
+<?php
+// Admin page: only users with Role = 'Admin' can open it.
+// Every member adds his tab file from admin_tabs/ below (one include per tab).
+require 'includes/admin_check.php';
+require 'config/db.php';
+
+// which tab to show (stays the same after a form is sent)
+$tab = "stadium";
+if (isset($_GET["tab"])) {
+    $tab = $_GET["tab"];
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <script src="JS/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/admin.css">
+</head>
+
+<body>
+    <?php include 'includes/navbar.php'; ?>
+
+    <main class="admin-page">
+        <h1>Admin Panel</h1>
+
+        <!-- Tab buttons (Omar will turn these into jQuery tabs; add a button for your tab) -->
+        <div class="admin-tabs">
+            <a href="admin.php?tab=stadium" class="tab-btn">Stadiums</a>
+        </div>
+
+        <?php include 'admin_tabs/stadium.php'; ?>
+        <!-- next tabs: include 'admin_tabs/team.php'; include 'admin_tabs/users.php'; ... -->
+    </main>
+
+    <script src="JS/admin.js"></script>
+</body>
+
+</html>

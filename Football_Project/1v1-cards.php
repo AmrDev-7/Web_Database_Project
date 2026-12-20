@@ -1,19 +1,24 @@
+<?php
+require 'includes/auth.php';   // must be logged in -> gives $user_id, $username, $role
+require 'config/db.php';       // database connection -> $conn
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="JS/jquery-3.6.0.min.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>1v1 Cards</title>
-  <link rel="stylesheet" href="/Football_Project/CSS/style.css">
-  <link rel="stylesheet" href="/Football_Project/CSS/1v1-cards.css">
-  <script src="/Football_Project/JS/main.js" defer></script>
-  <script src="/Football_Project/JS/players.js" defer></script>
-  <script src="/Football_Project/JS/1v1-cards.js" defer></script>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/1v1-cards.css">
+  <script src="JS/main.js" defer></script>
+  <script src="JS/players.js" defer></script>
+  <script src="JS/1v1-cards.js" defer></script>
 </head>
 
 <body>
 
-  <div id="navbar"></div>
+  <?php include 'includes/navbar.php'; ?>
 
   <main>
 

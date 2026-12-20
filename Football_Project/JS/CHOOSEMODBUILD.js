@@ -32,5 +32,5 @@ function startGame() {
 
     localStorage.setItem("gameMode", mode);
     localStorage.setItem("gameDifficulty", difficulty);
-    window.location.href = "Build_team.html";
+    window.location.href = "Build_team.php";
 }

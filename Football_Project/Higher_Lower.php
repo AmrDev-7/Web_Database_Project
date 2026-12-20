@@ -1,7 +1,12 @@
+<?php
+require 'includes/auth.php';   // must be logged in -> gives $user_id, $username, $role
+require 'config/db.php';       // database connection -> $conn
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <script src="JS/jquery-3.6.0.min.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Football League</title>
@@ -13,12 +18,12 @@
 
 <body>
 
-    <div id="navbar"></div>
+    <?php include 'includes/navbar.php'; ?>
     <div class="ModeSelection">
         <h1 class="intro-head">Higher or Lower Game</h1>
         <p class="intro-text">Guess whether the next football player's higher or lower than the current one.</p>
         <div class="GoalsMode">
-            <img src="/Football_Project/images/Goals.jpg" alt="Goals Image" class="GoalsImage">
+            <img src="images/Goals.jpg" alt="Goals Image" class="GoalsImage">
             <div class="GoalsModeText">
                 <h2>Goals Mode</h2>
                 <p>In this mode, you will be presented with two football players. Your task is to guess whether the next
@@ -40,10 +45,10 @@
                 </p>
                 <button id="PlayAssistsButton" class="PlayButton">Play</button>
             </div>
-            <img src="/Football_Project/images/Assists.jpg" alt="Assists Image" class="AssistsImage">
+            <img src="images/Assists.jpg" alt="Assists Image" class="AssistsImage">
         </div>
         <div class="FantasyPriceMode">
-            <img src="/Football_Project/images/Price.jpg" alt="Fantasy Price Image" class="FantasyPriceImage">
+            <img src="images/price.jpg" alt="Fantasy Price Image" class="FantasyPriceImage">
             <div class="FantasyPriceModeText">
                 <h2>Fantasy Price Mode</h2>
                 <p>In this mode, you will be presented with two football players. Your task is to guess whether the next

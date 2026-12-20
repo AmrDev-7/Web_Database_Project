@@ -250,7 +250,7 @@ function showResult(avg) {
 }
 
 function goBack() {
-    window.location.href = "CHOOSEMODBUILD.html";
+    window.location.href = "CHOOSEMODBUILD.php";
 }
 
 function resetGame() {
