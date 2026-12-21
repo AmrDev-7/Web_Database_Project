@@ -3,12 +3,10 @@
     padding: 0;
     font-family: Arial, sans-serif;
 }
-
 #navbar,
 #navbar * {
     box-sizing: content-box;
 }
-
 body {
     padding: 2vh 16px;
     background-image: linear-gradient(rgba(5, 10, 18, 0.72), rgba(5, 10, 18, 0.88)), url("https://png.pngtree.com/thumb_back/fw800/background/20260613/pngtree-epic-football-stadium-background-at-sunset-professional-soccer-arena-scene-sports-image_21920449.webp");
@@ -73,11 +71,6 @@ body {
     background-repeat: no-repeat;
     filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.65));
     cursor: pointer;
-    transition: transform 0.25s ease, filter 0.25s ease;
-}
-.card:hover {
-    transform: translateY(-4px) scale(1.05);
-    filter: drop-shadow(0 10px 14px rgba(255, 215, 0, 0.45));
 }
 .take {
     color: #d6e3d9;
@@ -180,11 +173,6 @@ body {
     background-repeat: no-repeat;
     filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.7));
     cursor: pointer;
-    transition: transform 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
-}
-.pick:hover {
-    transform: translateY(-3px) scale(1.06);
-    filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.55));
 }
 .pickRate {
     font-size: 2.4vh;
@@ -215,7 +203,6 @@ body {
 .pickPassed,
 .pickPassed:hover {
     opacity: 0.35;
-    transform: scale(0.92);
     filter: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 130' preserveAspectRatio='none'%3E%3Cpath d='M9 11 Q55 2 101 11 Q105 13 105 17 L105 101 Q105 107 99 109 L58 124 Q55 126 52 124 L11 109 Q5 107 5 101 L5 17 Q5 13 9 11 Z' fill='%23291010' stroke='%238c3030' stroke-width='2.5'/%3E%3C/svg%3E");
 }
@@ -230,19 +217,11 @@ body {
     opacity: 0.4;
     transform: scale(0.93);
 }
-.cardFlip {
-    animation: cardFlipAnim 0.4s ease;
-}
 .cardTarget {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 140' preserveAspectRatio='none'%3E%3Cpath d='M10 12 Q55 2 100 12 Q105 14 105 19 L105 108 Q105 114 99 117 L58 134 Q55 136 52 134 L11 117 Q5 114 5 108 L5 19 Q5 14 10 12 Z' fill='%230a2e45' fill-opacity='0.96' stroke='%2300e1ff' stroke-width='4'/%3E%3C/svg%3E");
-    animation: targetPulse 1.1s ease-in-out infinite;
-}
-.cardSlam {
-    animation: cardSlamAnim 0.42s ease;
 }
 .cardWrong {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 140' preserveAspectRatio='none'%3E%3Cpath d='M10 12 Q55 2 100 12 Q105 14 105 19 L105 108 Q105 114 99 117 L58 134 Q55 136 52 134 L11 117 Q5 114 5 108 L5 19 Q5 14 10 12 Z' fill='%23401010' stroke='%23ff4d4d' stroke-width='4'/%3E%3C/svg%3E");
-    animation: wrongShake 0.35s ease;
 }
 .passBtn {
     width: 100%;
@@ -256,11 +235,9 @@ body {
     font-size: 1.4vh;
     cursor: pointer;
     display: none;
-    transition: transform 0.2s ease;
 }
 .passBtn:hover {
     background: linear-gradient(180deg, #f0ae1c, #b57a07);
-    transform: translateY(-2px);
 }
 .reset {
     width: 100%;
@@ -316,7 +293,6 @@ body {
     text-align: center;
     color: white;
     box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9);
-    animation: modalPop 0.35s ease;
 }
 .modalTitle {
     font-size: 32px;
@@ -353,29 +329,4 @@ body {
 .modalBackBtn:hover {
     border-color: #ffd700;
     color: #ffd700;
-}
-@keyframes cardFlipAnim {
-    0% { opacity: 0; transform: rotateY(75deg) scale(0.85); }
-    100% { opacity: 1; transform: rotateY(0deg) scale(1); }
-}
-@keyframes targetPulse {
-    0% { transform: scale(1.02); filter: drop-shadow(0 0 8px rgba(0, 225, 255, 0.7)); }
-    50% { transform: translateY(-5px) scale(1.08); filter: drop-shadow(0 0 20px rgba(0, 225, 255, 1)); }
-    100% { transform: scale(1.02); filter: drop-shadow(0 0 8px rgba(0, 225, 255, 0.7)); }
-}
-@keyframes cardSlamAnim {
-    0% { transform: scale(1.3) translateY(-10px); filter: drop-shadow(0 0 22px rgba(255, 215, 0, 1)); }
-    65% { transform: scale(0.95) translateY(2px); }
-    100% { transform: scale(1) translateY(0); }
-}
-@keyframes wrongShake {
-    0% { transform: translateX(0); }
-    25% { transform: translateX(-8px); }
-    50% { transform: translateX(8px); }
-    75% { transform: translateX(-5px); }
-    100% { transform: translateX(0); }
-}
-@keyframes modalPop {
-    0% { opacity: 0; transform: scale(0.8); }
-    100% { opacity: 1; transform: scale(1); }
 }
