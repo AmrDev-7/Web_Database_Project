@@ -1,6 +1,7 @@
 <?php
 // Admin page: only users with Role = 'Admin' can open it.
 // Every member adds his tab file from admin_tabs/ below (one include per tab).
+// A tab file only SHOWS data; its forms go to admin_<table>_action.php in this folder.
 require 'includes/admin_check.php';
 require 'config/db.php';
 

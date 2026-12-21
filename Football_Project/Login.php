@@ -1,33 +1,15 @@
 <?php
-// Login page: checks the username and password in the Users table,
-// then saves the user in 3 cookies (lecture 11) so the other pages know who he is.
-require 'config/db.php';
-
+// Login page: shows the form only. The form is sent to login_action.php (like our lab: form.html -> insert.php).
+// If the login failed, login_action.php sends us back here with ?error=... in the link.
 $error = "";
-$typedName = "";
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $typedName = test_input($_POST["username"]);
-    $typedPassword = $_POST["password"];
-
-    if (empty($typedName) || empty($typedPassword)) {
-        $error = "Please enter your username and password";
-    } else {
-        $stmt = $conn->prepare("SELECT User_ID, Username, Role FROM Users WHERE Username = ? AND Password = ?");
-        $stmt->execute([$typedName, $typedPassword]);
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($user) {
-            // cookies must be sent before any HTML; they stay for one day, "/" = the whole site
-            $oneDay = time() + 86400;
-            setcookie("user_id", $user["User_ID"], $oneDay, "/");
-            setcookie("username", $user["Username"], $oneDay, "/");
-            setcookie("role", $user["Role"], $oneDay, "/");
-            header("Location: home.php");
-            exit;
-        } else {
+if (isset($_GET["error"])) {
+    switch ($_GET["error"]) {
+        case "empty":
+            $error = "Please enter your username and password";
+            break;
+        case "wrong":
             $error = "Wrong username or password";
-        }
+            break;
     }
 }
 ?>
@@ -48,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <?php include 'includes/navbar.php'; ?>
     <div class="login_containor">
-        <form action="Login.php" method="post">
+        <form action="login_action.php" method="post">
             <fieldset class="login_fieldset">
                 <h1>Login</h1>
 
@@ -58,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 <label for="username"><b>Username</b></label>
                 <div class="input-box">
-                    <input type="text" name="username" id="username" value="<?php echo htmlspecialchars($typedName); ?>"> <br>
+                    <input type="text" name="username" id="username"> <br>
                     <i class="fa-solid fa-user"></i>
                 </div>
 
