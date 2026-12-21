@@ -12,6 +12,13 @@ if (isset($_GET["error"])) {
             break;
     }
 }
+
+
+// register_action.php sends new users here with ?registered=1
+$success = "";
+if (isset($_GET["registered"])) {
+    $success = "Account created! You can log in now";
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -34,6 +41,10 @@ if (isset($_GET["error"])) {
             <fieldset class="login_fieldset">
                 <h1>Login</h1>
 
+                <?php if ($success != "") { ?>
+                    <p class="login_success"><?php echo $success; ?></p>
+                <?php } ?>
+
                 <?php if ($error != "") { ?>
                     <p class="login_error"><?php echo $error; ?></p>
                 <?php } ?>
@@ -54,8 +65,7 @@ if (isset($_GET["error"])) {
                     <input type="submit" value="Login">
                 </div>
 
-                <label for="register"><b>Don't have an account? <a class="change"
-                            href="register.php">register</a>
+                <label for="register"><b>Don't have an account? <a class="change" href="register.php">register</a>
                     </b></label>
             </fieldset>
         </form>

@@ -6,6 +6,37 @@ require 'config/db.php';
 // Favorite_Team_ID is required (NOT NULL) in the Users table, so the user must choose a team.
 // SELECT the teams to fill the drop-down list.
 $teams = $conn->query("SELECT Team_ID, Team_Name FROM Team ORDER BY Team_Name")->fetchAll(PDO::FETCH_ASSOC);
+
+// If register_action.php found a problem, it sends us back here with ?error=CODE in the link.
+// Turn the short code into a message for the user.
+$error = "";
+if (isset($_GET["error"])) {
+    switch ($_GET["error"]) {
+        case "empty":
+            $error = "Please fill all fields";
+            break;
+        case "username":
+            $error = "Username: 3 to 20 letters, numbers or _ only";
+            break;
+        case "email":
+            $error = "Please enter a valid email";
+            break;
+        case "short":
+            $error = "Password must be at least 6 characters";
+            break;
+        case "match":
+            $error = "The two passwords are not the same";
+            break;
+        case "team":
+            $error = "Please choose your favorite team";
+            break;
+        case "taken":
+            $error = "This username or email is already used";
+            break;
+        default:
+            $error = "Something went wrong, please try again";
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +58,7 @@ $teams = $conn->query("SELECT Team_ID, Team_Name FROM Team ORDER BY Team_Name")-
         <form action="register_action.php" method="post" name="registerForm" onsubmit="return validateRegister()">
             <fieldset class="register_fieldset">
                 <h1>Register</h1>
-                <p id="registerError" class="login_error"></p>
+                <p id="registerError" class="login_error"><?php echo $error; ?></p>
                 <label for="username"><b>Username</b></label>
                 <div class="input-box">
                     <input type="text" name="username" id="username"> <br>
@@ -57,7 +88,8 @@ $teams = $conn->query("SELECT Team_ID, Team_Name FROM Team ORDER BY Team_Name")-
                     <select name="favorite_team" id="favorite_team">
                         <option value="">-- choose your team --</option>
                         <?php foreach ($teams as $team) { ?>
-                            <option value="<?php echo $team["Team_ID"]; ?>"><?php echo htmlspecialchars($team["Team_Name"]); ?></option>
+                            <option value="<?php echo $team["Team_ID"]; ?>">
+                                <?php echo htmlspecialchars($team["Team_Name"]); ?></option>
                         <?php } ?>
                     </select>
                 </div>

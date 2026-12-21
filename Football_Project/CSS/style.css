@@ -83,7 +83,7 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    
+
 }
 
 input {
@@ -176,6 +176,14 @@ input:hover {
 /* login error message (Login.php) */
 .login_error {
     color: #ff6b6b;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+/* success message (Login.php after Register) */
+.login_success {
+    color: #4cd964;
     font-weight: bold;
     margin-bottom: 10px;
 }
