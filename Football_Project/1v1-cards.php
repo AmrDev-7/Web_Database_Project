@@ -34,7 +34,7 @@ try {
     <script src="JS/jquery-3.6.0.min.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1v1 Cards</title>
+  <title>1v1 Cards | Football Zone</title>
   <link rel="stylesheet" href="CSS/style.css">
   <link rel="stylesheet" href="CSS/1v1-cards.css">
   <script src="JS/main.js" defer></script>

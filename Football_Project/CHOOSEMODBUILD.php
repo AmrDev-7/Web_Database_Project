@@ -61,7 +61,7 @@ try {
     <script src="JS/jquery-3.6.0.min.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Select Mode</title>
+    <title>Build Your Squad | Football Zone</title>
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/CHOOSEMODBUILD.css">
 </head>

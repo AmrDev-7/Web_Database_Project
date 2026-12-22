@@ -12,7 +12,7 @@ function addTab(name) {
 }
 
 $(document).ready(function () {
-   const names = ["stadium", "team", "users", "player", "player_award", "played_for", "wins_award", "manager", "managed"];
+   const names = ["stadium", "team", "users", "player", "player_award", "played_for", "wins_award", "manager", "managed", "trophy", "wins_trophy"];
     for (let i = 0; i < names.length; i++) {
         addTab(names[i]);
     }

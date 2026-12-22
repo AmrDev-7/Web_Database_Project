@@ -14,7 +14,7 @@ if (isset($_COOKIE["username"])) {
   <script src="JS/home.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Football Game Hub</title>
+  <title>Home | Football Zone</title>
   <link rel="stylesheet" href="CSS/style.css">
   <link rel="stylesheet" href="CSS/home.css">
   <script src="JS/main.js"></script>
@@ -24,7 +24,7 @@ if (isset($_COOKIE["username"])) {
 
   <?php include 'includes/navbar.php'; ?>
   <main>
-    <h1>Welcome to Football League!</h1>
+    <h1>Welcome to Football Zone!</h1>
     <p class="intro">
       Play, compete, and create — choose your game and test your football knowledge.
     </p>

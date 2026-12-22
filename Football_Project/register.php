@@ -46,7 +46,7 @@ if (isset($_GET["error"])) {
     <script src="JS/login_register.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Football League</title>
+    <title>Register | Football Zone</title>
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/login_register.css">
     <script src="JS/main.js"></script>

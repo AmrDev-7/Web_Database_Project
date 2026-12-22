@@ -12,7 +12,9 @@ $adminTabs = array(
     "played_for" => "Played For",
     "wins_award" => "Award Winners",
     "manager" => "Managers",
-    "managed" => "Managed Teams"
+    "managed" => "Managed Teams",
+    "trophy" => "Trophies",
+    "wins_trophy" => "Trophy Winners"
 );
 
 // which tab to show (stays the same after a form is sent)
@@ -27,7 +29,7 @@ if (isset($_GET["tab"])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel</title>
+    <title>Admin Panel | Football Zone</title>
     <script src="JS/jquery-3.6.0.min.js"></script>
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/admin.css">
