@@ -140,3 +140,9 @@ h1 {
   color: #d1d5db;
   margin: 0;
 }
+.welcome {
+  margin: 0 auto 40px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #72e6ff;
+}

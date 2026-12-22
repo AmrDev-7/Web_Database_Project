@@ -1,3 +1,9 @@
+<?php
+$username = "";                              // new variable named username not known
+if (isset($_COOKIE["username"])) {           // if we find a cookie with username will (isset) return
+    $username = $_COOKIE["username"];        // if  found we take the name from it 
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -21,6 +27,14 @@
       Play, compete, and create — choose your game and test your football knowledge.
     </p>
 
+
+    <div class="welcome">   
+      <?php if ($username != "") { ?>  // if name is not empty
+        <p>Welcome, <?php echo htmlspecialchars($username); ?>!</p>  // echo print same thing htmlspechialcharachters makes some special words not executable
+      <?php } else { ?>
+        <a href="Login.php" class="play">Login</a>     
+      <?php } ?>
+    </div>
 
     <div class="game">
       <div class="card">
