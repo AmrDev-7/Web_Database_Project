@@ -27,6 +27,10 @@ try {
     $matches = (int) $_POST["matches"];
     $wins = (int) $_POST["wins"];
     $image = test_input($_POST["image"]);
+    // no photo -> NULL in the database (not an empty text)
+    if ($image == "") {
+        $image = null;
+    }
 
     if ($id <= 0 || $first == "" || $last == "" || $nationality == "" || $birth == ""
         || $matches < 0 || $wins < 0 || $wins > $matches) {

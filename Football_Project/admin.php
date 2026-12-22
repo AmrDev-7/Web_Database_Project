@@ -11,7 +11,8 @@ $adminTabs = array(
     "player_award" => "Player Awards",
     "played_for" => "Played For",
     "wins_award" => "Award Winners",
-    "manager" => "Managers"
+    "manager" => "Managers",
+    "managed" => "Managed Teams"
 );
 
 // which tab to show (stays the same after a form is sent)

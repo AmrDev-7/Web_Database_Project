@@ -131,7 +131,10 @@
     margin: 4px 0 0 0;
     width: auto;
     box-shadow: none;
-    .admin-panel {
+}
+
+/* tab panels: jQuery shows only the chosen one (JS/admin.js) */
+.admin-panel {
     display: none;
 }
 

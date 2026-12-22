@@ -12,9 +12,14 @@ function addTab(name) {
 }
 
 $(document).ready(function () {
-   const names = ["stadium", "team", "users", "player", "player_award", "played_for", "wins_award", "manager"];
+   const names = ["stadium", "team", "users", "player", "player_award", "played_for", "wins_award", "manager", "managed"];
     for (let i = 0; i < names.length; i++) {
         addTab(names[i]);
     }
-    openTab(currentTab);
+    // an unknown ?tab= opens the first tab
+    if (names.indexOf(currentTab) == -1) {
+        openTab("stadium");
+    } else {
+        openTab(currentTab);
+    }
 });
