@@ -376,3 +376,20 @@ button {
     font-size: 24px;
     color: #00c3ff;
 }
+
+/* Step 3.3: "Your score was saved!" message on the modes page */
+.SavedMsg {
+    color: #4cd964;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Step 3.3: the Save Score form sits in the Game Over window like the other buttons */
+.SaveScoreForm {
+    display: inline;
+}
+
+.SaveBtn {
+    background-color: #1e8e3e;
+}

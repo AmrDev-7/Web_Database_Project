@@ -1,53 +1,8 @@
-const players = [
-    {
-        name: "Mohamed Salah",
-        club: "Liverpool",
-        goals: 193,
-        assists: 94,
-        price: 14.5,
-        img: "https://e3.365dm.com/25/01/1600x900/skynews-mo-salah-liverpool_6790690.jpg?20250103172715"
-    },
-    {
-        name: "Erling Haaland",
-        club: "Manchester City",
-        goals: 121,
-        assists: 24,
-        price: 15.5,
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8egfthSmT9fLxfVHwvhoMpkkPexk6HmloS42qqSzCvA&s=10"
-    },
-    {
-        name: "Kevin De Bruyne",
-        club: "Manchester City",
-        goals: 72,
-        assists: 119,
-        price: 12.0,
-        img: "https://i.guim.co.uk/img/media/4428df8f389237e6320571ba442f23d41951ccb5/0_400_6000_3600/master/6000.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=6da3df5fd4898113d2abc367aaeffa11"
-    },
-    {
-        name: "Son Heung-min",
-        club: "Tottenham",
-        goals: 127,
-        assists: 71,
-        price: 12.0,
-        img: "https://i.guim.co.uk/img/media/d945c276889127fffcf5bc30777de46e3fed1fb7/0_147_2700_1620/master/2700.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=c3657d167553351129bafded1f9ae8bd"
-    },
-    {
-        name: "Bukayo Saka",
-        club: "Arsenal",
-        goals: 63,
-        assists: 50,
-        price: 10.0,
-        img: "https://static01.nyt.com/athletic/uploads/wp/2025/10/08112055/GettyImages-2230842559-scaled-e1759936947908.jpg?width=1200&height=1200&fit=crop"
-    },
-    {
-        name: "Cole Palmer",
-        club: "Chelsea",
-        goals: 50,
-        assists: 24,
-        price: 10.5,
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrmK5DQ-av6sUpyuuVY2ZDb3k9zvnHANXTi3qb6ULmHrivggbNTVOiWMvL&s=10"
-    }
-];
+// Step 3.1: the players array is NOT written here any more.
+// Higher_Lower.php reads them from the database and writes them in a <script> before this file:
+//     const players = [ {name, club, goals, assists, price, img}, ... ];
+// Step 3.2: it also writes this user's best score of each mode from the Game_Score table:
+//     const savedBest = {goals: 7, assists: 0, price: 3};
 
 ///////////////////////////////////////////////////
 
@@ -83,6 +38,8 @@ const rightLabel = document.getElementById("RightStatLabel");
 const gameOverText = document.getElementById("GameOverText");
 const finalScoreText = document.getElementById("FinalScore");
 const finalHighScoreText = document.getElementById("FinalHighScore");
+const gameNameInput = document.getElementById("GameNameInput");     // hidden inputs of the Save Score form
+const scoreInput = document.getElementById("ScoreInput");
 
 // --- الأزرار ---
 const playGoalsBtn = document.getElementById("PlayGoalsButton");
@@ -105,37 +62,87 @@ let isWaiting = false;
 ///////////////////////////////////////////////////////////
 
 // 1. دالة بتجيب الرقم الصح من اللاعب حسب المود اللي شغال
+// Number(...) because the database can send numbers as text (Market_Value comes as "110.00"),
+// and when we compare text "93" is bigger than "193"
 function getPlayerValue(player) {
     if (currentMode === "goals") {
-        return player.goals;
+        return Number(player.goals);
     } else if (currentMode === "assists") {
-        return player.assists;
+        return Number(player.assists);
     } else {
-        return player.price;
+        return Number(player.price);
     }
 }
 
 // 2. دالة بتنسّق شكل الرقم قبل ما يتعرض (تزود £ و m لو إحنا في مود الفانتازي)
 function formatValue(value) {
     if (currentMode === "price") {
-        return "£" + value + "m";
+        return "€" + value + "m";
     } else {
         return value;
     }
 }
 
-// 3. دالة بتختار لاعب عشوائي ومبتكررش اللاعب الموجود حالياً
+// 3. the players we can use in this mode: in Market Value mode only players that HAVE a value
+//    (retired legends have no market value in the database - it is NULL)
+function getModePlayers() {
+    if (currentMode === "price") {
+        let withValue = [];
+        for (let i = 0; i < players.length; i++) {
+            if (players[i].price !== null) {
+                withValue.push(players[i]);
+            }
+        }
+        return withValue;
+    }
+    return players;
+}
+
+// 4. دالة بتختار لاعب عشوائي ومبتكررش اللاعب الموجود حالياً
 function getRandomPlayer(otherPlayer) {
-    let randomIndex = Math.floor(Math.random() * players.length);
-    let chosenPlayer = players[randomIndex];
+    let list = getModePlayers();
+    let randomIndex = Math.floor(Math.random() * list.length);
+    let chosenPlayer = list[randomIndex];
 
     // لو بالصدفة طلع نفس اللاعب اللي في الكارت الشمال، لف تاني وهات غيره
     while (otherPlayer !== null && chosenPlayer.name === otherPlayer.name) {
-        randomIndex = Math.floor(Math.random() * players.length);
-        chosenPlayer = players[randomIndex];
+        randomIndex = Math.floor(Math.random() * list.length);
+        chosenPlayer = list[randomIndex];
     }
 
     return chosenPlayer;
+}
+
+// Step 3.3: the name this mode has in the Game_Score table
+function getGameName() {
+    if (currentMode === "goals") {
+        return "HL_Goals";
+    } else if (currentMode === "assists") {
+        return "HL_Assists";
+    } else {
+        return "HL_Value";
+    }
+}
+
+// 5. the club to show: retired players have no current team (NULL) -> "Retired"
+function getClub(player) {
+    if (player.club === null) {
+        return "Retired";
+    }
+    return player.club;
+}
+
+// 6. put the player's photo in an <img>; if the photo is missing, show the site logo instead
+function showPhoto(imgElement, player) {
+    imgElement.onerror = function () {
+        imgElement.onerror = null;              // only once, so it can never loop
+        imgElement.src = "images/logo2.jpg";
+    };
+    if (player.img === null) {
+        imgElement.src = "images/logo2.jpg";
+    } else {
+        imgElement.src = player.img;
+    }
 }
 
 //////////////////////////////////////////////////////////////////
@@ -152,8 +159,8 @@ function displayPlayers() {
         statTitle = "Career Assists";
         unitWord = "assists";
     } else {
-        statTitle = "Fantasy Price";
-        unitWord = "fantasy price";
+        statTitle = "Market Value";
+        unitWord = "market value";
     }
 
     // تحديث السكور فوق
@@ -161,16 +168,16 @@ function displayPlayers() {
     highScoreText.textContent = highScore;
 
     // تعبئة الكارت الشمال
-    leftImg.src = leftPlayer.img;
+    showPhoto(leftImg, leftPlayer);
     leftName.textContent = leftPlayer.name;
-    leftClub.textContent = leftPlayer.club;
+    leftClub.textContent = getClub(leftPlayer);
     leftStat.textContent = formatValue(getPlayerValue(leftPlayer));
     leftLabel.textContent = statTitle;
 
     // تعبئة الكارت اليمين
-    rightImg.src = rightPlayer.img;
+    showPhoto(rightImg, rightPlayer);
     rightName.textContent = rightPlayer.name;
-    rightClub.textContent = rightPlayer.club;
+    rightClub.textContent = getClub(rightPlayer);
     rightLabel.textContent = statTitle;
     questionText.textContent = "has ... " + unitWord + " than " + leftPlayer.name + "?";
 
@@ -191,13 +198,8 @@ function startGame(modeName, titleText) {
     score = 0;
     isWaiting = false;
 
-    // قراءة أعلى سكور محفوظ في المتصفح للمود ده
-    let savedHighScore = localStorage.getItem("highScore_" + currentMode);
-    if (savedHighScore !== null) {
-        highScore = Number(savedHighScore);
-    } else {
-        highScore = 0;
-    }
+    // Step 3.2: the high score of this mode comes from the database (savedBest), not from localStorage
+    highScore = savedBest[currentMode];
 
     // اختيار أول لاعبين
     leftPlayer = getRandomPlayer(null);
@@ -247,11 +249,10 @@ function checkGuess(userChoice) {
         score = score + 1;
         currentScoreText.textContent = score;
 
-        // لو كسر الرقم القياسي، حدّثه واحفظه
+        // لو كسر الرقم القياسي، حدّثه على الشاشة (بيتحفظ في الداتا بيز لما يدوس Save Score)
         if (score > highScore) {
             highScore = score;
             highScoreText.textContent = highScore;
-            localStorage.setItem("highScore_" + currentMode, highScore);
         }
 
         vsBadge.textContent = "✓";
@@ -275,6 +276,10 @@ function checkGuess(userChoice) {
             finalScoreText.textContent = score;
             finalHighScoreText.textContent = highScore;
             gameOverText.textContent = rightPlayer.name + " has " + formatValue(rightValue) + " vs " + leftPlayer.name + " (" + formatValue(leftValue) + ")";
+            // Step 3.3: fill the hidden inputs of the Save Score form with this game's mode and score
+            gameNameInput.value = getGameName();
+            scoreInput.value = score;
+
             gameOverModal.classList.remove("hidden");
             isWaiting = false;
         }, 1200);
@@ -303,7 +308,7 @@ playAssistsBtn.addEventListener("click", function () {
 });
 
 playPriceBtn.addEventListener("click", function () {
-    startGame("price", "Fantasy Price Mode");
+    startGame("price", "Market Value Mode");
 });
 
 // أزرار Higher و Lower
