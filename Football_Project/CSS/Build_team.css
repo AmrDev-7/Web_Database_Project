@@ -330,3 +330,59 @@ body {
     border-color: #ffd700;
     color: #ffd700;
 }
+.card {
+    width: 118px;
+    height: 14.5vh;
+    padding-top: 0.8vh;
+}
+.col3 .card {
+    width: 136px;
+}
+
+.col4 .card {
+    width: 108px;
+}
+
+.posLast .card {
+    width: 122px;
+}
+.pick {
+    width: 126px;
+    height: 13.5vh;
+    padding-top: 0.8vh;
+    margin-bottom: 0.8vh;
+}
+.pitchPhoto {
+    width: 88px;
+    height: 68px;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 2px solid #d4af37;
+    border-radius: 9px;
+    display: block;
+    margin: 0 auto 2px;
+}
+.pickPhoto {
+    width: 82px;
+    height: 64px;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 2px solid #d4af37;
+    border-radius: 9px;
+    display: block;
+    margin: 0 auto 2px;
+}
+.take {
+    font-size: 2.8vh;
+    margin-bottom: 0.2vh;
+}
+.name {
+    font-size: 1.4vh;
+}
+.pickRate {
+    font-size: 2.2vh;
+    margin-bottom: 0.1vh;
+}
+.pickp {
+    font-size: 1.3vh;
+}

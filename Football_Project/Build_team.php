@@ -24,7 +24,8 @@ try {
             Player_ID AS player_id,
             Last_Name AS short_name,
             Overall_Rating AS rating,
-            Detailed_Position AS player_position
+            Detailed_Position AS player_position,
+            Image_URL AS image_url
         FROM Player
         WHERE Overall_Rating IS NOT NULL
         AND Detailed_Position IS NOT NULL
