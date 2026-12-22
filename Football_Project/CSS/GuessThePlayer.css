@@ -175,3 +175,9 @@ h1 {
         height: 230px;
     }
 }
+
+/* "Your score was saved!" message */
+.saved-msg {
+    color: #4cd964;
+    font-weight: bold;
+}

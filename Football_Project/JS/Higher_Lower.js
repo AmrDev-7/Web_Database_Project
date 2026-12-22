@@ -213,6 +213,9 @@ function startGame(modeName, titleText) {
     gameOverModal.classList.add("hidden");
     gamePlay.classList.remove("hidden");
 
+    // Step 3.4 (jQuery): the game screen fades in instead of appearing suddenly
+    $("#GamePlay").hide().fadeIn(500);
+
     // طلوع لأول الصفحة
     window.scrollTo(0, 0);
 }
@@ -234,6 +237,9 @@ function checkGuess(userChoice) {
     guessButtonsBox.classList.add("hidden");
     rightStatBox.classList.remove("hidden");
     rightStat.textContent = formatValue(rightValue);
+
+    // Step 3.4 (jQuery): the hidden number of the right player appears slowly
+    $("#RightStatBox").hide().fadeIn(400);
 
     // تحقق هل الإجابة صح ولا غلط (التعادل بنحسبه صح)
     let isCorrect = false;
@@ -257,6 +263,7 @@ function checkGuess(userChoice) {
 
         vsBadge.textContent = "✓";
         vsBadge.classList.add("correct");
+        vsPulse();
 
         // استنى 1.2 ثانية وبعدين انقل اللاعب اليمين للشمال وهات لاعب جديد
         setTimeout(function () {
@@ -270,6 +277,7 @@ function checkGuess(userChoice) {
         // الإجابة غلط: أظهر علامة X
         vsBadge.textContent = "✕";
         vsBadge.classList.add("wrong");
+        vsPulse();
 
         // استنى 1.2 ثانية عشان اليوزر يلحق يشوف الرقم الحقيقي وبعدين أظهر شاشة الخسارة
         setTimeout(function () {
@@ -281,6 +289,7 @@ function checkGuess(userChoice) {
             scoreInput.value = score;
 
             gameOverModal.classList.remove("hidden");
+            $("#GameOverModal").hide().fadeIn(400);     // Step 3.4 (jQuery): the Game Over window fades in
             isWaiting = false;
         }, 1200);
     }
@@ -327,4 +336,25 @@ changeModeBtn.addEventListener("click", goBackToModes);
 // زرار Play Again في شاشة الخسارة (يعيد نفس المود اللي كان شغال)
 playAgainBtn.addEventListener("click", function () {
     startGame(currentMode, modeTitle.textContent);
+});
+
+/////////////////////////////////////////////////////////////////////////////
+// Step 3.4: jQuery effects (lecture 9)
+
+// the VS circle blinks when it shows ✓ or ✕ (fadeTo + chaining; stop so fast clicks do not pile up)
+function vsPulse() {
+    $("#VsBadge").stop(true, true).fadeTo(150, 0.3).fadeTo(150, 1).fadeTo(150, 0.3).fadeTo(150, 1);
+}
+
+$(document).ready(function () {
+    // the 3 mode boxes appear one after the other: each fadeIn starts in the callback of the one before
+    $(".GoalsMode, .AssistsMode, .FantasyPriceMode").hide();
+    $(".GoalsMode").fadeIn(500, function () {
+        $(".AssistsMode").fadeIn(500, function () {
+            $(".FantasyPriceMode").fadeIn(500);
+        });
+    });
+
+    // the "Your score was saved!" message slides down so the user notices it
+    $(".SavedMsg").hide().slideDown(600);
 });

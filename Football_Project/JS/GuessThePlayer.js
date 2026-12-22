@@ -1,44 +1,6 @@
-
-let players = [
-
-    {
-        name: "Mohamed Salah",
-        image: "salah.jpg",
-        options: ["Mohamed Salah", "Sadio Mane", "Son Heung-min", "Bukayo Saka"]
-    },
-
-    {
-        name: "Erling Haaland",
-        image: "haaland.jpg",
-        options: ["Harry Kane", "Erling Haaland", "Darwin Nunez", "Ollie Watkins"]
-    },
-
-    {
-        name: "Bukayo Saka",
-        image: "saka.jpg",
-        options: ["Phil Foden", "Cole Palmer", "Bukayo Saka", "Marcus Rashford"]
-    },
-
-    {
-        name: "Bruno Fernandes",
-        image: "bruno.jpg",
-        options: ["Kevin De Bruyne", "Bruno Fernandes", "Martin Odegaard", "Declan Rice"]
-    },
-
-    {
-        name: "Cole Palmer",
-        image: "palmer.jpg",
-        options: ["Cole Palmer", "Bukayo Saka", "Anthony Gordon", "James Maddison"]
-    }
-
-];
-
 let currentQuestion = 0;
-
 let score = 0;
-
 let answered = false;
-
 
 function showQuestion() {
 
@@ -50,41 +12,47 @@ function showQuestion() {
     document.getElementById("score").innerHTML =
         "Score: " + score;
 
-    document.getElementById("playerPhoto").src =
-        "images/" + players[currentQuestion].image;
+    // the photo path comes from Player.Image_URL; if the file is missing, show the site logo
+    let photo = document.getElementById("playerPhoto");
+    photo.onerror = function () {
+        photo.onerror = null;
+        photo.src = "images/logo2.jpg";
+    };
+    photo.src = players[currentQuestion].Image_URL;
+
+    // jQuery: the new photo appears slowly (fadeTo)
+    $("#playerPhoto").css("opacity", 0).fadeTo(600, 1);
 
     for (let i = 0; i < 4; i++) {
 
         document.getElementById("option" + i).innerHTML =
-            players[currentQuestion].options[i];
+            players[currentQuestion].Options[i];
 
         document.getElementById("option" + i).disabled = false;
-
     }
 
     document.getElementById("result").innerHTML = "";
 
+    document.getElementById("hint").innerHTML = "";
+
+    document.getElementById("hintButton").disabled = false;
+
     document.getElementById("nextButton").hidden = true;
-
 }
-
 
 function checkAnswer(choice) {
 
     if (answered == true) {
-
         return;
-
     }
 
     answered = true;
 
     let selectedAnswer =
-        players[currentQuestion].options[choice];
+        players[currentQuestion].Options[choice];
 
     let correctAnswer =
-        players[currentQuestion].name;
-
+        players[currentQuestion].Player_Name;
 
     if (selectedAnswer == correctAnswer) {
 
@@ -93,69 +61,76 @@ function checkAnswer(choice) {
         document.getElementById("result").innerHTML =
             "Correct Answer!";
 
-    }
-
-    else {
+    } else {
 
         document.getElementById("result").innerHTML =
             "Wrong Answer! Correct answer: " + correctAnswer;
-
     }
-
 
     document.getElementById("score").innerHTML =
         "Score: " + score;
 
-
     for (let i = 0; i < 4; i++) {
 
         document.getElementById("option" + i).disabled = true;
-
     }
 
+    document.getElementById("hintButton").disabled = true;
 
     if (currentQuestion < 4) {
 
         document.getElementById("nextButton").hidden = false;
 
-    }
-
-    else {
+    } else {
 
         document.getElementById("finalScore").innerHTML =
             "Your Final Score: " + score + " / 5";
 
         document.getElementById("restartButton").hidden = false;
 
+        // put the score in the hidden input of the Save Score form and show the form
+        document.getElementById("scoreInput").value = score;
+        document.getElementById("saveScoreForm").hidden = false;
+        $("#saveScoreForm, #restartButton").hide().slideDown(500);
     }
 
+    // jQuery: the result text appears slowly, the Next button slides down
+    $("#result").hide().fadeIn(400);
+    if (currentQuestion < 4) {
+        $("#nextButton").hide().slideDown(400);
+    }
 }
 
+function showHint() {
+
+    let team = players[currentQuestion].Team_Name;
+
+    // retired players have no current team (NULL)
+    if (team === null) {
+        team = "Retired";
+    }
+
+    document.getElementById("hint").innerHTML = "Club: " + team;
+
+    // jQuery: the hint appears slowly
+    $("#hint").hide().fadeIn(500);
+}
 
 function nextQuestion() {
 
     currentQuestion++;
 
     showQuestion();
-
 }
-
 
 function restartGame() {
 
-    currentQuestion = 0;
-
-    score = 0;
-
-    document.getElementById("finalScore").innerHTML = "";
-
-    document.getElementById("restartButton").hidden = true;
-
-    showQuestion();
-
+    location.reload();
 }
-
 
 showQuestion();
 
-
+// the saved message (after save_score.php) slides down
+$(document).ready(function () {
+    $(".saved-msg").hide().slideDown(600);
+});
