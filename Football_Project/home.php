@@ -1,7 +1,10 @@
 <?php
-$username = "";                              // new variable named username not known
-if (isset($_COOKIE["username"])) {           // if we find a cookie with username will (isset) return
-    $username = $_COOKIE["username"];        // if  found we take the name from it 
+require 'config/db.php' // 3shan lw fe 2 bnfs el  name mybwzsh esm eluser
+; 
+
+$username = "";
+if (isset($_COOKIE["username"])) {
+    $username = $_COOKIE["username"];
 }
 ?>
 <!DOCTYPE html>
@@ -9,6 +12,7 @@ if (isset($_COOKIE["username"])) {           // if we find a cookie with usernam
 
 <head>
     <script src="JS/jquery-3.6.0.min.js"></script>
+    <script src="JS/home.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Football Game Hub</title>
@@ -21,6 +25,9 @@ if (isset($_COOKIE["username"])) {           // if we find a cookie with usernam
 
 
   <?php include 'includes/navbar.php'; ?>
+
+
+    
   <main>
     <h1>Welcome to Football League!</h1>
     <p class="intro">
@@ -28,15 +35,21 @@ if (isset($_COOKIE["username"])) {           // if we find a cookie with usernam
     </p>
 
 
-    <div class="welcome">   
-      <?php if ($username != "") { ?>  // if name is not empty
-        <p>Welcome, <?php echo htmlspecialchars($username); ?>!</p>  // echo print same thing htmlspechialcharachters makes some special words not executable
+        <div class="welcome">
+      <?php // if the name is not empty the user is logged in ?>
+      <?php if ($username != "") { ?>
+        <?php // htmlspecialchars shows special characters as text(<>!@#$!) so they don't run as code ?>
+        <p>Welcome, <?php echo htmlspecialchars($username); ?>!</p>
       <?php } else { ?>
-        <a href="Login.php" class="play">Login</a>     
+        <a href="Login.php" class="play">Login</a>
       <?php } ?>
     </div>
 
-    <div class="game">
+   
+
+
+
+    <div class="game"id="game1">
       <div class="card">
         <img src="images/Home_H-L.png" alt="Higher or Lower">
         <div>
@@ -60,7 +73,7 @@ if (isset($_COOKIE["username"])) {           // if we find a cookie with usernam
     </div>
 
 
-    <div class="game">
+    <div class="game"id="game2">
       <div class="card">
         <img src="images/Home_GuThPlayer.png" alt="Guess the Player">
         <div>
@@ -83,7 +96,7 @@ if (isset($_COOKIE["username"])) {           // if we find a cookie with usernam
     </div>
 
 
-    <div class="game">
+    <div class="game" id="game3">
       <div class="card">
         <img src="images/Home_BulSquad.png" alt="Build Team">
         <div>
@@ -107,7 +120,7 @@ if (isset($_COOKIE["username"])) {           // if we find a cookie with usernam
     </div>
 
 
-    <div class="game">
+    <div class="game" id="game4">
       <div class="card">
         <img src="images/Home_MakeCard.png" alt="Make Card">
         <div>
@@ -131,7 +144,7 @@ if (isset($_COOKIE["username"])) {           // if we find a cookie with usernam
     </div>
 
 
-    <div class="game">
+    <div class="game" id="game5">
       <div class="card">
         <img src="images/Home_1v1Cards.png" alt="1v1 Cards">
         <div>
@@ -143,7 +156,7 @@ if (isset($_COOKIE["username"])) {           // if we find a cookie with usernam
         </div>
       </div>
       <div class="info">
-        <h3>How to play</h3>
+        <h3 id="how1">How to play</h3>
         <p>Pick hidden player cards, one for each position, and beat your opponent.</p>
         <ul>
           <li>Choose one face-down card per position</li>
@@ -151,6 +164,49 @@ if (isset($_COOKIE["username"])) {           // if we find a cookie with usernam
           <li>The higher rating wins the point</li>
         </ul>
       </div>
+    </div>
+      <h2 class="board-title">Leaderboard</h2>
+    <div class="leaderboard">
+      <?php // $game HL_goals , HL_Assists .... all the name of the games the oppisite is the value of it 
+      $games = array(  
+          "HL_Goals" => "Higher or Lower: Goals",
+          "HL_Assists" => "Higher or Lower: Assists",
+          "HL_Value" => "Higher or Lower: Price",
+          "Guess" => "Guess the Player",
+          "BuildSquad" => "Build Your Squad",
+          "1v1" => "1v1 Cards"
+      );
+
+      try {
+
+      // trying the code if the databaes has an  error we go to catch
+          $stmt = $conn->prepare("SELECT Users.Username, Game_Score.Score 
+              FROM Game_Score
+              JOIN Users ON Game_Score.User_ID = Users.User_ID
+              WHERE Game_Score.Game_Name = ?
+              ORDER BY Game_Score.Score DESC
+              LIMIT 5");
+
+          foreach ($games as $gameName => $gameTitle) {
+              $stmt->execute([$gameName]);
+              $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+              echo "<div class='board'>";
+              echo "<h3>" . $gameTitle . "</h3>";
+              echo "<ol>";
+              foreach ($rows as $row) {
+                  echo "<li>" . htmlspecialchars($row["Username"]) . " - " . $row["Score"] . "</li>";
+              }
+              echo "</ol>";
+              if (count($rows) == 0) {
+                  echo "<p>No scores yet</p>";
+              }
+              echo "</div>";
+          }
+      } catch (PDOException $e) {
+          echo "<p>Could not load the leaderboard.</p>";
+      }
+      ?>
     </div>
   </main>
 
