@@ -32,9 +32,20 @@ if (isset($_GET["tab"])) {
         <!-- Tab buttons (Omar will turn these into jQuery tabs; add a button for your tab) -->
         <div class="admin-tabs">
             <a href="admin.php?tab=stadium" class="tab-btn">Stadiums</a>
+            <a href="admin.php?tab=player" class="tab-btn">Players</a>
+            <a href="admin.php?tab=player_award" class="tab-btn">Player Awards</a>
         </div>
 
-        <?php include 'admin_tabs/stadium.php'; ?>
+        <?php
+        // show only the tab that was chosen (the buttons above send ?tab=...)
+        if ($tab == "player") {
+            include 'admin_tabs/player.php';
+        } elseif ($tab == "player_award") {
+            include 'admin_tabs/player_award.php';
+        } else {
+            include 'admin_tabs/stadium.php';
+        }
+        ?>
         <!-- next tabs: include 'admin_tabs/team.php'; include 'admin_tabs/users.php'; ... -->
     </main>
 
