@@ -37,11 +37,14 @@ if (isset($_GET["tab"])) {
             <a href="admin.php?tab=player" class="tab-btn">Players</a>
             <a href="admin.php?tab=player_award" class="tab-btn">Player Awards</a>
             <a href="admin.php?tab=played_for" class="tab-btn">Played For</a>
+            <a href="admin.php?tab=wins_award" class="tab-btn">Award Winners</a>
         </div>
 
         <?php
         // show only the tab that was chosen (the buttons above send ?tab=...)
-        if ($tab == "played_for") {
+        if ($tab == "wins_award") {
+            include 'admin_tabs/wins_award.php';
+        } elseif ($tab == "played_for") {
             include 'admin_tabs/played_for.php';
         } elseif ($tab == "users") {
             include 'admin_tabs/users.php';
@@ -55,7 +58,6 @@ if (isset($_GET["tab"])) {
             include 'admin_tabs/stadium.php';
         }
         ?>
-        <!-- next tabs: include 'admin_tabs/team.php'; include 'admin_tabs/users.php'; ... -->
     </main>
 
     <script src="JS/admin.js"></script>
