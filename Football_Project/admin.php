@@ -1,9 +1,18 @@
 <?php
-// Admin page: only users with Role = 'Admin' can open it.
-// Every member adds his tab file from admin_tabs/ below (one include per tab).
-// A tab file only SHOWS data; its forms go to admin_<table>_action.php in this folder.
 require 'includes/admin_check.php';
 require 'config/db.php';
+
+// name of each tab file => text on its button
+$adminTabs = array(
+    "stadium" => "Stadiums",
+    "team" => "Teams",
+    "users" => "Users",
+    "player" => "Players",
+    "player_award" => "Player Awards",
+    "played_for" => "Played For",
+    "wins_award" => "Award Winners",
+    "manager" => "Managers"
+);
 
 // which tab to show (stays the same after a form is sent)
 $tab = "stadium";
@@ -29,37 +38,22 @@ if (isset($_GET["tab"])) {
     <main class="admin-page">
         <h1>Admin Panel</h1>
 
-        <!-- Tab buttons (Omar will turn these into jQuery tabs; add a button for your tab) -->
         <div class="admin-tabs">
-            <a href="admin.php?tab=stadium" class="tab-btn">Stadiums</a>
-            <a href="admin.php?tab=team" class="tab-btn">Teams</a>
-            <a href="admin.php?tab=users" class="tab-btn">Users</a>
-            <a href="admin.php?tab=player" class="tab-btn">Players</a>
-            <a href="admin.php?tab=player_award" class="tab-btn">Player Awards</a>
-            <a href="admin.php?tab=played_for" class="tab-btn">Played For</a>
-            <a href="admin.php?tab=wins_award" class="tab-btn">Award Winners</a>
+            <?php foreach ($adminTabs as $adminName => $adminTitle) { ?>
+                <button type="button" class="tab-btn" id="btn-<?php echo $adminName; ?>">
+                    <?php echo $adminTitle; ?>
+                </button>
+            <?php } ?>
         </div>
 
-        <?php
-        // show only the tab that was chosen (the buttons above send ?tab=...)
-        if ($tab == "wins_award") {
-            include 'admin_tabs/wins_award.php';
-        } elseif ($tab == "played_for") {
-            include 'admin_tabs/played_for.php';
-        } elseif ($tab == "users") {
-            include 'admin_tabs/users.php';
-        } elseif ($tab == "team") {
-            include 'admin_tabs/team.php';
-        } elseif ($tab == "player") {
-            include 'admin_tabs/player.php';
-        } elseif ($tab == "player_award") {
-            include 'admin_tabs/player_award.php';
-        } else {
-            include 'admin_tabs/stadium.php';
-        }
-        ?>
+        <?php foreach ($adminTabs as $adminName => $adminTitle) { ?>
+            <div class="admin-panel" id="panel-<?php echo $adminName; ?>">
+                <?php include 'admin_tabs/' . $adminName . '.php'; ?>
+            </div>
+        <?php } ?>
     </main>
 
+    <script>const currentTab = <?php echo json_encode($tab); ?>;</script>
     <script src="JS/admin.js"></script>
 </body>
 

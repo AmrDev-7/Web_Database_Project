@@ -131,4 +131,17 @@
     margin: 4px 0 0 0;
     width: auto;
     box-shadow: none;
+    .admin-panel {
+    display: none;
+}
+
+.admin-tabs {
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    width: auto;
+    margin: 0;
+    border: none;
+    cursor: pointer;
 }

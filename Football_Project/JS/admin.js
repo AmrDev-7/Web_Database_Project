@@ -1,6 +1,20 @@
-// Admin page JavaScript (shared by all tabs) - Omar will add the jQuery tab switching here.
-// Each tab has its own small JS file too, e.g. JS/admin_stadium.js
+function openTab(name) {
+    $(".admin-panel").hide();
+    $("#panel-" + name).fadeIn();
+    $(".tab-btn").fadeTo(200, 0.6);
+    $("#btn-" + name).fadeTo(200, 1);
+}
+
+function addTab(name) {
+    $("#btn-" + name).click(function () {
+        openTab(name);
+    });
+}
+
 $(document).ready(function () {
-    // mark the button of the open tab
-    $(".tab-btn").first().addClass("active");
+   const names = ["stadium", "team", "users", "player", "player_award", "played_for", "wins_award", "manager"];
+    for (let i = 0; i < names.length; i++) {
+        addTab(names[i]);
+    }
+    openTab(currentTab);
 });
