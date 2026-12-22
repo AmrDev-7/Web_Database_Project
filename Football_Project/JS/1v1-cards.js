@@ -84,10 +84,25 @@ slots.forEach(function (slot) {
   });
 });
 
+// players already taken (by you or the bot) in another position are not shown again
+function freePlayers(list) {
+  const used = [];
+  Object.keys(picks).forEach(function (key) {
+    used.push(picks[key].user.id, picks[key].bot.id);
+  });
+  const free = list.filter(function (player) {
+    return used.indexOf(player.id) == -1;
+  });
+  if (free.length < 3) {
+    return list;
+  }
+  return free;
+}
+
 function openStage(slot) {
   currentSlot = slot;
   locked = false;
-  currentPlayers = shuffle(playersByPosition[slot.dataset.pos]);
+  currentPlayers = shuffle(freePlayers(playersByPosition[slot.dataset.pos]));
 
   selectedCard.textContent = slot.dataset.label;
   stageMsg.textContent = "Pick one player. The bot will pick one of the other two.";
@@ -147,12 +162,13 @@ function pickPlayer(userIndex) {
   currentSlot.appendChild(makeCaption(userPlayer, false));
 
   progress.textContent = "Picked " + pickedCount() + " / 11";
-  if (pickedCount() === 11) {
-    backBtn.textContent = "See results \u2192";
-  }
+  // back to the pitch by itself after a short look at the picks
+  $("#stage-view").delay(1300).fadeOut(400, function () {
+    leaveStage();
+  });
 }
 
-backBtn.addEventListener("click", function () {
+function leaveStage() {
   if (pickedCount() === 11) {
     showResults();
   } else {
@@ -161,6 +177,11 @@ backBtn.addEventListener("click", function () {
     document.body.classList.remove("stage-mode");
     $("#pitch-view").hide().fadeIn(500);
   }
+}
+
+backBtn.addEventListener("click", function () {
+  $("#stage-view").stop(true, true);
+  leaveStage();
 });
 
 function showResults() {
@@ -204,7 +225,7 @@ function showResults() {
   resultText.className = userWins > botWins ? "won" : botWins > userWins ? "lost" : "";
   window.scrollTo(0, 0);
   $("#results-view").hide().fadeIn(800);
-$(".full.winner").animate({ width: "140px" }, 600).animate({ width: "120px" }, 600);
+$(".full.winner").animate({ width: "125px" }, 600).animate({ width: "110px" }, 600);
 }
 
 againBtn.addEventListener("click", function () {

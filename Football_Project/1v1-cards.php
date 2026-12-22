@@ -11,7 +11,8 @@ $positions = array(
 $playersByPosition = array();
 
 try {
-    $stmt = $conn->prepare("SELECT CONCAT(p.First_Name, ' ', p.Last_Name) AS name,
+    $stmt = $conn->prepare("SELECT p.Player_ID AS id,
+            CONCAT(p.First_Name, ' ', p.Last_Name) AS name,
             t.Team_Name AS club,
             p.Overall_Rating AS rating,
             p.Image_URL AS photo
@@ -53,6 +54,12 @@ try {
       <p class="note">Click a position to pick your player. <span id="progress">Picked 0 / 11</span></p>
 
       <div class="pitch">
+        <div class="mark center-circle"></div>
+        <div class="mark center-spot"></div>
+        <div class="mark penalty-arc"></div>
+        <div class="mark box"></div>
+        <div class="mark small-box"></div>
+        <div class="mark penalty-spot"></div>
         <div class="line">
           <div class="slot" data-pos="LW">LW</div>
           <div class="slot" data-pos="ST">ST</div>
@@ -80,13 +87,15 @@ try {
       <p id="stage-msg"></p>
 
       <div class="choices">
-        <div class="slot choice gold"></div>
-        <div class="slot choice red"></div>
-        <div class="slot choice purple"></div>
+        <div class="slot choice"></div>
+        <div class="slot choice"></div>
+        <div class="slot choice"></div>
       </div>
 
-      <div id="selected-card" class="slot selected"></div>
-      <div class="pedestal"></div>
+      <div class="your-pick">
+        <p class="pick-label">Your player</p>
+        <div id="selected-card" class="slot selected"></div>
+      </div>
     </section>
 
     <section id="results-view" class="hidden">
