@@ -1,12 +1,5 @@
 <?php
-// ============================================================
-// Admin action: TEAM
-// Receives the forms of admin_tabs/team.php (action="admin_team_action.php", method="post"),
-// does INSERT / UPDATE / DELETE on the Team table, then goes back to the Admin page with a message code:
-//     admin.php?tab=team&msg=added | updated | deleted | invalid | duplicate | used | error
-// It shows nothing itself (like our lab's insert.php). Same pattern as admin_stadium_action.php.
-// ============================================================
-require 'includes/admin_check.php';   // only admins
+require 'includes/admin_check.php';
 require 'config/db.php';
 
 $back = "admin.php?tab=team&msg=";
@@ -20,7 +13,7 @@ $action = $_POST["action"];
 $id = (int) $_POST["id"];
 
 try {
-    // ---------- DELETE ----------
+    // DELETE
     if ($action == "delete") {
         $stmt = $conn->prepare("DELETE FROM Team WHERE Team_ID = ?");
         $stmt->execute([$id]);
@@ -28,7 +21,6 @@ try {
         exit;
     }
 
-    // ---------- read and check the form (add / edit) ----------
     $name = test_input($_POST["name"]);
     $city = test_input($_POST["city"]);
     $founded = (int) $_POST["founded"];
@@ -41,7 +33,6 @@ try {
         exit;
     }
 
-    // optional columns: an empty box is saved as NULL (no logo / no current manager)
     if ($logo == "") {
         $logo = null;
     }
@@ -49,7 +40,7 @@ try {
         $managerId = null;
     }
 
-    // ---------- INSERT or UPDATE ----------
+    // INSERT or UPDATE
     if ($action == "add") {
         $stmt = $conn->prepare("INSERT INTO Team (Team_ID, Team_Name, City, Founded_Year, Club_Logo_URL, Stadium_ID, Current_Manager_ID)
                                 VALUES (?, ?, ?, ?, ?, ?, ?)");
@@ -64,8 +55,6 @@ try {
     }
     exit;
 } catch (PDOException $e) {
-    // 1062 = the ID, the name or the stadium is already used by another team (all UNIQUE)
-    // 1451 = players, users, trophies or managers' history point to this team, so it cannot be deleted
     $text = $e->getMessage();
     if (strpos($text, "1062") !== false) {
         header("Location: " . $back . "duplicate");

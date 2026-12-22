@@ -1,12 +1,8 @@
 <?php
-// Make Your Card (Martinous) - DISPLAY ONLY
-// The card is saved in the User_Card table. The forms go to card_action.php,
-// which does INSERT / UPDATE / DELETE and comes back with ?msg=...
-// The photo is NOT saved in the database (file upload is not in the course): it is only for Download.
-require 'includes/auth.php';   // must be logged in -> gives $user_id, $username, $role
-require 'config/db.php';       // database connection -> $conn
+require 'includes/auth.php';
+require 'config/db.php';
 
-// ---------- 1) message from card_action.php ----------
+// 1) message from card_action.php
 $cardMsg = "";
 $cardError = false;
 if (isset($_GET["msg"])) {
@@ -30,14 +26,12 @@ if (isset($_GET["msg"])) {
     }
 }
 
-// ---------- 2) the card shown on the page (new card = default values) ----------
 $card = array(
     "Card_ID" => 0, "Card_Name" => "YOUR NAME", "Detailed_Position" => "ST", "Rating" => 85,
     "PAC" => 85, "DRI" => 85, "SHO" => 85, "DEF" => 85, "PAS" => 85, "PHY" => 85
 );
 $cardAction = "add";
 
-// ---------- 3) edit mode: open one of MY cards (AND User_ID = ? -> nobody can open another user's card) ----------
 if (isset($_GET["edit"])) {
     $stmt = $conn->prepare("SELECT * FROM User_Card WHERE Card_ID = ? AND User_ID = ?");
     $stmt->execute([(int) $_GET["edit"], $user_id]);
@@ -48,13 +42,12 @@ if (isset($_GET["edit"])) {
     }
 }
 
-// ---------- 4) all my saved cards ----------
+// 4) all my saved cards
 $stmt = $conn->prepare("SELECT Card_ID, Card_Name, Detailed_Position, Rating, Created_At
                         FROM User_Card WHERE User_ID = ? ORDER BY Created_At DESC, Card_ID DESC");
 $stmt->execute([$user_id]);
 $myCards = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// the 6 stats in the order they appear on the card
 $stats = array("PAC", "DRI", "SHO", "DEF", "PAS", "PHY");
 ?>
 <!DOCTYPE html>
@@ -65,16 +58,14 @@ $stats = array("PAC", "DRI", "SHO", "DEF", "PAS", "PHY");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="CSS/make_card.css">
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/make_card.css">
     <title>Make Your Card | Football Zone</title>
 </head>
 
 <body>
 
-
     <?php include 'includes/navbar.php'; ?>
-
 
     <div class="header">
         <h1>Make Your Pro Card</h1>
@@ -89,7 +80,6 @@ $stats = array("PAC", "DRI", "SHO", "DEF", "PAS", "PHY");
         <p class="edit-note">Editing your card: <b><?php echo htmlspecialchars($card["Card_Name"]); ?></b>
             <a href="Make_card.php">New card</a></p>
     <?php } ?>
-
 
     <div class="card-template" id="card-to-download">
         <img src="images/card.png" alt="Card Template" class="bg-img">
@@ -116,8 +106,6 @@ $stats = array("PAC", "DRI", "SHO", "DEF", "PAS", "PHY");
         </div>
     </div>
 
-
-    <!-- Save: a normal form sent to card_action.php. The JS copies the card values into the hidden inputs. -->
     <form id="save-form" name="saveCardForm" method="post" action="card_action.php" onsubmit="return fillAndCheckCard()">
         <input type="hidden" name="action" value="<?php echo $cardAction; ?>">
         <input type="hidden" name="card_id" value="<?php echo $card["Card_ID"]; ?>">
@@ -135,8 +123,6 @@ $stats = array("PAC", "DRI", "SHO", "DEF", "PAS", "PHY");
         </div>
     </form>
 
-
-    <!-- My saved cards (Read + open for Update + Delete) -->
     <div class="my-cards">
         <h2>My Cards (<?php echo count($myCards); ?>)</h2>
 
@@ -163,7 +149,6 @@ $stats = array("PAC", "DRI", "SHO", "DEF", "PAS", "PHY");
         </div>
     </div>
 
-
     <div class="tips-box">
         <h3>How to play & customize:</h3>
         <ul>
@@ -173,7 +158,6 @@ $stats = array("PAC", "DRI", "SHO", "DEF", "PAS", "PHY");
             <li>Click or drag your photo into the card, then hit <b>Download Card</b> (the photo is not saved).</li>
         </ul>
     </div>
-
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="JS/main.js"></script>

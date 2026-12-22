@@ -4,17 +4,6 @@
   box-sizing: border-box;
 }
 
-#navbar,
-#navbar * {
-  box-sizing: content-box;
-}
-
-body {
-  color: white;
-  background: center / cover fixed;
-  background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("../images/stadium.jpg");
-}
-
 main {
   padding: 30px;
   text-align: center;
@@ -41,7 +30,6 @@ h1 {
   border-radius: 20px;
   cursor: pointer;
 }
-
 
 .slot {
   position: relative;
@@ -139,14 +127,12 @@ h1 {
 
 #pitch-view .slot.done {
   cursor: default;
-  border-color: #3fcf6a;
+  border-color: #22c55e;
 }
 
 #pitch-view .slot.done:hover {
   transform: none;
 }
-
-
 
 body.stage-mode {
   background:
@@ -226,7 +212,7 @@ body.stage-mode {
   padding: 2px 12px;
   font-size: 12px;
   color: black;
-  background: #3fcf6a;
+  background: #22c55e;
   border-radius: 10px;
 }
 
@@ -262,7 +248,6 @@ body.stage-mode {
   border-radius: 50%;
   background: radial-gradient(ellipse at center, #3a3a42, #111 70%);
 }
-
 
 #result-text {
   font-size: 34px;
@@ -325,7 +310,7 @@ body.stage-mode {
 }
 
 #result-text.won {
-  color: #3fcf6a;
+  color: #22c55e;
 }
 
 #result-text.lost {
@@ -338,10 +323,10 @@ body.stage-mode {
   font-size: 20px;
   font-weight: bold;
   color: #08210f;
-  background: #3fcf6a;
+  background: #22c55e;
   border: 2px solid white;
   border-radius: 30px;
-  box-shadow: 0 0 20px #3fcf6a;
+  box-shadow: 0 0 20px #22c55e;
   cursor: pointer;
 }
 
@@ -356,8 +341,8 @@ body.stage-mode {
 }
 
 .full.winner {
-  border-color: #3fcf6a;
-  box-shadow: 0 0 20px #3fcf6a;
+  border-color: #22c55e;
+  box-shadow: 0 0 20px #22c55e;
 }
 
 .full.loser {

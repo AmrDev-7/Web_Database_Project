@@ -3,18 +3,6 @@
     padding: 0;
     font-family: Arial, sans-serif;
 }
-#navbar,
-#navbar * {
-    box-sizing: content-box;
-}
-body {
-    padding: 20px;
-    margin-top: 70px;
-    background-image: linear-gradient(rgba(5, 10, 18, 0.72), rgba(5, 10, 18, 0.88)), url("https://png.pngtree.com/thumb_back/fw800/background/20260613/pngtree-epic-football-stadium-background-at-sunset-professional-soccer-arena-scene-sports-image_21920449.webp");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
 .setupBox {
     width: 780px;
     margin-left: auto;
@@ -22,8 +10,8 @@ body {
     margin-top: 40px;
     padding: 32px;
     background: linear-gradient(180deg, rgba(16, 22, 32, 0.94), rgba(9, 13, 20, 0.97));
-    border: 1px solid rgba(255, 215, 0, 0.35);
-    border-top: 4px solid #ffd700;
+    border: 1px solid rgba(0, 195, 255, 0.35);
+    border-top: 4px solid #00c3ff;
     border-radius: 18px;
     text-align: center;
     color: white;
@@ -31,13 +19,10 @@ body {
 }
 .topTag {
     font-size: 11px;
-    color: #38e56e;
+    color: #22c55e;
     margin-bottom: 8px;
 }
 .mainTitle {
-    font-size: 34px;
-    color: #ffd700;
-    text-shadow: 0 0 20px rgba(255, 215, 0, 0.38);
     margin-bottom: 8px;
 }
 .subTitle {
@@ -67,8 +52,8 @@ body {
 }
 .modeSelected {
     background: linear-gradient(180deg, #212936, #0e141f);
-    border-color: #ffd700;
-    box-shadow: 0 0 24px rgba(255, 215, 0, 0.35), 0 14px 28px rgba(0, 0, 0, 0.7);
+    border-color: #00c3ff;
+    box-shadow: 0 0 24px rgba(0, 195, 255, 0.35), 0 14px 28px rgba(0, 0, 0, 0.7);
 }
 .modeHeader {
     font-size: 17px;
@@ -77,7 +62,7 @@ body {
 }
 .modePreview {
     font-size: 12px;
-    color: #38e56e;
+    color: #22c55e;
     background-color: rgba(0, 0, 0, 0.48);
     border: 1px solid rgba(56, 229, 110, 0.35);
     border-radius: 8px;
@@ -88,7 +73,7 @@ body {
 }
 .modeDesc {
     font-size: 13px;
-    color: #b7c4d4;
+    color: #d1d5db;
 }
 .diffBox {
     background: linear-gradient(180deg, #121a24, #0a0f16);
@@ -109,15 +94,15 @@ body {
     padding: 11px;
     background-color: #161f2b;
     color: white;
-    border: 1px solid rgba(255, 215, 0, 0.5);
+    border: 1px solid rgba(0, 195, 255, 0.5);
     border-radius: 8px;
     font-size: 15px;
     text-align: center;
     cursor: pointer;
 }
 .diffSelect:hover {
-    border-color: #ffd700;
-    box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+    border-color: #00c3ff;
+    box-shadow: 0 0 12px rgba(0, 195, 255, 0.25);
 }
 .diffOpt {
     background-color: #101720;
@@ -141,20 +126,20 @@ body {
     margin: 35px auto;
     padding: 32px;
     background: linear-gradient(180deg, rgba(16, 22, 32, 0.96), rgba(9, 13, 20, 0.97));
-    border: 1px solid rgba(255, 215, 0, 0.35);
-    border-top: 4px solid #38e56e;
+    border: 1px solid rgba(0, 195, 255, 0.35);
+    border-top: 4px solid #22c55e;
     border-radius: 18px;
     color: white;
     text-align: center;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
 }
 .mySquads h2 {
-    color: #ffd700;
+    color: #00c3ff;
     font-size: 28px;
     margin-bottom: 20px;
 }
 .mySquads > p {
-    color: #b7c4d4;
+    color: #d1d5db;
     font-size: 14px;
     margin: 15px 0;
 }
@@ -167,12 +152,12 @@ body {
     text-align: left;
 }
 .squadItem h3 {
-    color: #38e56e;
+    color: #22c55e;
     font-size: 20px;
     margin-bottom: 12px;
 }
 .squadItem p {
-    color: #b7c4d4;
+    color: #d1d5db;
     font-size: 14px;
     margin-bottom: 8px;
 }
@@ -186,7 +171,7 @@ body {
     padding: 9px;
     background-color: #161f2b;
     color: white;
-    border: 1px solid rgba(255, 215, 0, 0.4);
+    border: 1px solid rgba(0, 195, 255, 0.4);
     border-radius: 7px;
 }
 .squadItem button {
@@ -198,28 +183,28 @@ body {
     cursor: pointer;
 }
 .squadItem button:hover {
-    background: #ffd700;
+    background: #00c3ff;
     color: #101720;
 }
 .openedSquad {
     margin-top: 28px;
     padding: 22px;
     background: linear-gradient(180deg, #121a24, #0a0f16);
-    border: 1px solid rgba(255, 215, 0, 0.4);
+    border: 1px solid rgba(0, 195, 255, 0.4);
     border-radius: 12px;
     text-align: left;
 }
 .openedSquad h2 {
-    color: #ffd700;
+    color: #00c3ff;
     margin-bottom: 12px;
 }
 .openedSquad h3 {
-    color: #38e56e;
+    color: #22c55e;
     margin-top: 20px;
     margin-bottom: 12px;
 }
 .openedSquad p {
-    color: #b7c4d4;
+    color: #d1d5db;
     font-size: 14px;
     margin-bottom: 8px;
 }
@@ -227,7 +212,7 @@ body {
     padding: 12px;
     margin-top: 10px;
     background-color: rgba(255, 255, 255, 0.06);
-    border-left: 3px solid #38e56e;
+    border-left: 3px solid #22c55e;
     border-radius: 7px;
 }
 /* Small Screens */

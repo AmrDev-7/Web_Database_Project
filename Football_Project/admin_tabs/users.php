@@ -1,12 +1,5 @@
 <?php
-// ============================================================
-// Admin tab: USERS - DISPLAY ONLY
-// Included by admin.php, so $conn, $tab and $user_id (the admin logged in now) already exist.
-// The forms are sent to admin_users_action.php (INSERT / UPDATE / DELETE), which comes back with ?msg=...
-// Variable names start with "users" because all tabs run inside the same page.
-// ============================================================
 
-// ---------- 1) message coming back from admin_users_action.php ----------
 $usersMsg = "";
 $usersError = false;
 if ($tab == "users" && isset($_GET["msg"])) {
@@ -38,16 +31,13 @@ if ($tab == "users" && isset($_GET["msg"])) {
     }
 }
 
-// ---------- 2) the teams for the "Favorite team" drop-down (Favorite_Team_ID is NOT NULL) ----------
 $usersTeams = $conn->query("SELECT Team_ID, Team_Name FROM Team ORDER BY Team_Name")->fetchAll(PDO::FETCH_ASSOC);
 
-// ---------- 3) edit mode: fill the form with the chosen user (admin.php?tab=users&edit=ID) ----------
 $usersForm = ["User_ID" => "", "Username" => "", "Email" => "", "Role" => "Fan", "Favorite_Team_ID" => ""];
 $usersAction = "add";
 $usersButton = "Add user";
 
 if ($tab == "users" && isset($_GET["edit"])) {
-    // the password is NOT read: it is never shown on the page
     $stmt = $conn->prepare("SELECT User_ID, Username, Email, Role, Favorite_Team_ID FROM Users WHERE User_ID = ?");
     $stmt->execute([(int) $_GET["edit"]]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -58,7 +48,6 @@ if ($tab == "users" && isset($_GET["edit"])) {
     }
 }
 
-// ---------- 4) all users for the table, with the name of their favorite team (JOIN) ----------
 $users = $conn->query("SELECT u.User_ID, u.Username, u.Email, u.Role, u.Registration_Date, t.Team_Name
                        FROM Users u JOIN Team t ON u.Favorite_Team_ID = t.Team_ID
                        ORDER BY u.User_ID")->fetchAll(PDO::FETCH_ASSOC);
@@ -73,7 +62,6 @@ $users = $conn->query("SELECT u.User_ID, u.Username, u.Email, u.Role, u.Registra
         </p>
     <?php } ?>
 
-    <!-- Add / Edit form (INSERT or UPDATE). No ID box: User_ID is AUTO_INCREMENT. -->
     <form class="admin-form" name="usersForm" method="post" action="admin_users_action.php"
         onsubmit="return validateUser()">
         <input type="hidden" name="action" value="<?php echo $usersAction; ?>">
@@ -113,7 +101,6 @@ $users = $conn->query("SELECT u.User_ID, u.Username, u.Email, u.Role, u.Registra
         <?php } ?>
     </form>
 
-    <!-- All rows (SELECT) + Edit / Delete. Passwords are not shown. -->
     <table class="admin-table">
         <tr>
             <th>ID</th>

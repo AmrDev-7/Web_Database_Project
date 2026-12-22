@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST" || !isset($_POST["action"])) {
 
 $action = $_POST["action"];
 
-// ================= OPEN SQUAD =================
+// OPEN SQUAD
 if ($action == "open") {
 
     if (!isset($_POST["squad_id"]) ||
@@ -48,8 +48,7 @@ if ($action == "open") {
     }
 }
 
-
-// ================= RENAME SQUAD =================
+// RENAME SQUAD
 if ($action == "rename") {
 
     if (!isset($_POST["squad_id"], $_POST["squad_name"]) ||
@@ -83,7 +82,6 @@ if ($action == "rename") {
             $user_id
         ));
 
-        // Check if the squad belongs to this user
         $checkSquad = $conn->prepare("
             SELECT Squad_ID
             FROM Saved_Squad
@@ -107,8 +105,7 @@ if ($action == "rename") {
     }
 }
 
-
-// ================= DELETE SQUAD =================
+// DELETE SQUAD
 if ($action == "delete") {
 
     if (!isset($_POST["squad_id"]) ||
@@ -144,13 +141,11 @@ if ($action == "delete") {
     }
 }
 
-
-// ================= SAVE SQUAD =================
+// SAVE SQUAD
 if ($action != "save") {
     header("Location: CHOOSEMODBUILD.php?msg=invalid");
     exit;
 }
-
 
 // Check the submitted data
 if (!isset($_POST["squad_name"], $_POST["mode"], $_POST["difficulty"],
@@ -194,7 +189,6 @@ if (count($players) != 11 || count($slots) != 11) {
 $total = 0;
 $player_ids = array();
 
-// Initialize the squad ID before the try block
 $created_squad_id = 0;
 
 try {
@@ -215,7 +209,6 @@ try {
 
         $player_ids[$i] = (int)$players[$i];
 
-        // Check that the same player is not repeated
         for ($j = 0; $j < $i; $j++) {
             if ($player_ids[$i] == $player_ids[$j]) {
                 header("Location: CHOOSEMODBUILD.php?msg=invalid");
@@ -223,7 +216,6 @@ try {
             }
         }
 
-        // Check the player's position and rating
         $playerQuery = $conn->prepare("
             SELECT Overall_Rating
             FROM Player
@@ -247,7 +239,6 @@ try {
         $total = $total + (int)$player["Overall_Rating"];
     }
 
-
     // Calculate the team rating
     $team_rating = (int)(($total + 5) / 11);
 
@@ -257,7 +248,6 @@ try {
         header("Location: CHOOSEMODBUILD.php?msg=invalid");
         exit;
     }
-
 
     // Save the squad
     $saveSquad = $conn->prepare("
@@ -276,7 +266,6 @@ try {
 
     $created_squad_id = (int)$conn->lastInsertId();
 
-
     // Insert the 11 players
     $savePlayer = $conn->prepare("
         INSERT INTO Squad_Player
@@ -292,7 +281,6 @@ try {
             $slots[$i]
         ));
     }
-
 
     // Save the game score
     $saveScore = $conn->prepare("
@@ -310,10 +298,8 @@ try {
     header("Location: CHOOSEMODBUILD.php?msg=saved");
     exit;
 
-
 } catch (PDOException $e) {
 
-    // Remove the incomplete squad if saving fails
     if ($created_squad_id > 0) {
 
         try {

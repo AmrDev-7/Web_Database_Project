@@ -1,4 +1,3 @@
-// Trophies tab (admin_tabs/trophy.php) - Martinous
 // 1) form validation before sending
 function validateTrophy() {
     var form = document.forms["trophyForm"];

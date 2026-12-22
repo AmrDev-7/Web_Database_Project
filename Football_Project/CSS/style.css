@@ -1,43 +1,68 @@
-.logo {
-    width: 45px;
-    padding: 10px;
-    border-radius: 10px;
+body {
+    margin: 0;
+    padding: 100px 20px 40px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+    background-color: #050f2d;
+    background-image: linear-gradient(rgba(5, 15, 45, 0.85), rgba(5, 15, 45, 0.92)), url("../images/Home.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
-body {
-    padding: 100px;
+h1 {
+    font-size: 38px;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(0, 195, 255, 0.7);
+}
+
+/* Navbar */
+.navbar,
+.navbar * {
+    box-sizing: content-box;
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    /* background-color: darkblue; */
+    height: 70px;
+    margin: 0;
+    padding: 0;
     background-image: url(../images/navbar_background.jpg);
     background-size: cover;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
-    border-radius: 10px;
-
+    border-radius: 0 0 10px 10px;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.logo {
+    display: block;
+    width: 45px;
+    margin: 0 0 0 10px;
+    padding: 10px;
+    border-radius: 10px;
 }
 
 .navbar ul {
     display: flex;
     list-style: none;
     gap: 40px;
-    padding: 10px;
-    right: 20px;
-    position: relative;
+    margin: 0;
+    padding: 0 30px 0 0;
 }
 
 .navbar li {
-    border-radius: 5px;
-    transition: transform 0.3s ease, text-shadow 0.3s ease;
+    margin: 0;
+    padding: 0;
     font-size: 18px;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
 }
 
 .navbar li:hover {
@@ -45,40 +70,7 @@ body {
     text-shadow: 1px 1px 3px rgba(0, 153, 255, 1);
 }
 
-
 .navbar a {
     text-decoration: none;
-    color: white;
-}
-
-
-input {
-    border: 3px solid darkblue;
-    box-shadow: 1px 4px 8px rgba(2, 9, 17, 0.5);
-    padding: 4px;
-    width: 85%;
-    margin: 20px;
-    border-radius: 10px;
-    box-sizing: 70px;
-}
-
-input[type="submit"] {
-    background-color: rgb(4, 4, 146);
-    color: white;
-    border: none;
-    box-shadow: 1px 4px 8px rgba(2, 9, 17, 0.5);
-    padding: 10px;
-    align-items: center;
-    width: 90%;
-    font-weight: bold;
-    font-size: 16px;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-input[type="submit"]:hover {
-    transform: scale(1.1);
-}
-
-label {
-    color: white;
+    color: #ffffff;
 }

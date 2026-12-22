@@ -1,12 +1,5 @@
 <?php
-// ============================================================
-// Admin tab: TEAM - DISPLAY ONLY
-// Included by admin.php, so $conn and $tab already exist.
-// The forms are sent to admin_team_action.php (INSERT / UPDATE / DELETE), which comes back with ?msg=...
-// Variable names start with "team" because all tabs run inside the same page.
-// ============================================================
 
-// ---------- 1) message coming back from admin_team_action.php ----------
 $teamMsg = "";
 $teamError = false;
 if ($tab == "team" && isset($_GET["msg"])) {
@@ -38,12 +31,10 @@ if ($tab == "team" && isset($_GET["msg"])) {
     }
 }
 
-// ---------- 2) the lists for the 2 drop-downs (Team is linked to Stadium and Manager) ----------
 $teamStadiums = $conn->query("SELECT Stadium_ID, Stadium_Name FROM Stadium ORDER BY Stadium_Name")->fetchAll(PDO::FETCH_ASSOC);
 $teamManagers = $conn->query("SELECT Manager_ID, CONCAT(First_Name, ' ', Last_Name) AS Manager_Name
                               FROM Manager ORDER BY Last_Name")->fetchAll(PDO::FETCH_ASSOC);
 
-// ---------- 3) edit mode: fill the form with the chosen team (admin.php?tab=team&edit=ID) ----------
 $teamForm = ["Team_ID" => "", "Team_Name" => "", "City" => "", "Founded_Year" => "",
              "Club_Logo_URL" => "", "Stadium_ID" => "", "Current_Manager_ID" => ""];
 $teamAction = "add";
@@ -60,8 +51,6 @@ if ($tab == "team" && isset($_GET["edit"])) {
     }
 }
 
-// ---------- 4) all teams for the table, with the stadium name and the manager name (JOIN) ----------
-// LEFT JOIN Manager: a team may have no current manager (NULL) and must still be shown
 $teams = $conn->query("SELECT t.Team_ID, t.Team_Name, t.City, t.Founded_Year,
                               s.Stadium_Name,
                               CONCAT(m.First_Name, ' ', m.Last_Name) AS Manager_Name
@@ -80,7 +69,6 @@ $teams = $conn->query("SELECT t.Team_ID, t.Team_Name, t.City, t.Founded_Year,
         </p>
     <?php } ?>
 
-    <!-- Add / Edit form (INSERT or UPDATE) -->
     <form class="admin-form" name="teamForm" method="post" action="admin_team_action.php"
         onsubmit="return validateTeam()">
         <input type="hidden" name="action" value="<?php echo $teamAction; ?>">
@@ -130,7 +118,6 @@ $teams = $conn->query("SELECT t.Team_ID, t.Team_Name, t.City, t.Founded_Year,
         <?php } ?>
     </form>
 
-    <!-- All rows (SELECT) + Edit / Delete -->
     <table class="admin-table">
         <tr>
             <th>ID</th>
@@ -150,7 +137,6 @@ $teams = $conn->query("SELECT t.Team_ID, t.Team_Name, t.City, t.Founded_Year,
                 <td><?php echo htmlspecialchars($t["Stadium_Name"]); ?></td>
                 <td>
                     <?php
-                    // no current manager -> CONCAT gives NULL -> show "-"
                     if ($t["Manager_Name"] == null) {
                         echo "-";
                     } else {

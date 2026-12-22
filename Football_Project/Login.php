@@ -1,6 +1,4 @@
 <?php
-// Login page: shows the form only. The form is sent to login_action.php (like our lab: form.html -> insert.php).
-// If the login failed, login_action.php sends us back here with ?error=... in the link.
 $error = "";
 if (isset($_GET["error"])) {
     switch ($_GET["error"]) {
@@ -13,8 +11,6 @@ if (isset($_GET["error"])) {
     }
 }
 
-
-// register_action.php sends new users here with ?registered=1
 $success = "";
 if (isset($_GET["registered"])) {
     $success = "Account created! You can log in now";

@@ -2,8 +2,6 @@
 require 'includes/auth.php';
 require 'config/db.php';
 
-// The score is saved by save_score.php (form at the end of the game, like the lab: form -> PHP file).
-// save_score.php sends us back here with ?saved=1
 $savedMsg = "";
 if (isset($_GET["saved"])) {
     $savedMsg = "Your score was saved!";
@@ -131,7 +129,6 @@ if (count($allPlayers) >= 5) {
 
             <h2 id="finalScore"></h2>
 
-            <!-- Save the score: a normal form sent to save_score.php (game_name = Guess). The JS fills the score. -->
             <form id="saveScoreForm" action="save_score.php" method="post" hidden>
                 <input type="hidden" name="game_name" value="Guess">
                 <input type="hidden" name="score" id="scoreInput" value="0">
@@ -143,7 +140,6 @@ if (count($allPlayers) >= 5) {
             </button>
 
             <script>
-                // the 5 questions from the database (name, photo, club, 4 options), before the game file
                 let players = <?php echo json_encode($gamePlayers); ?>;
             </script>
 

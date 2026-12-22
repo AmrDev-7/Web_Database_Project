@@ -1,7 +1,4 @@
 <?php
-// Shared navbar. Every page adds it at the top of <body> with:
-//     include 'includes/navbar.php';   (inside a PHP tag)
-// It reads the login cookies to choose which links to show.
 $navLoggedIn = isset($_COOKIE["user_id"]);
 $navIsAdmin = $navLoggedIn && $_COOKIE["role"] == "Admin";
 ?>

@@ -1,11 +1,5 @@
 <?php
-// ============================================================
-// Make Your Card action (Martinous)
-// Receives the forms of Make_card.php (method="post"), does INSERT / UPDATE / DELETE on User_Card,
-// then goes back:  Make_card.php?msg=saved | updated | deleted | invalid | error
-// Every UPDATE / DELETE has "AND User_ID = ?" so a user can only change HIS OWN cards.
-// ============================================================
-require 'includes/auth.php';   // must be logged in -> $user_id
+require 'includes/auth.php';
 require 'config/db.php';
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
@@ -17,7 +11,7 @@ $action = $_POST["action"];
 $cardId = (int) $_POST["card_id"];
 
 try {
-    // ---------- DELETE ----------
+    // DELETE
     if ($action == "delete") {
         $stmt = $conn->prepare("DELETE FROM User_Card WHERE Card_ID = ? AND User_ID = ?");
         $stmt->execute([$cardId, $user_id]);
@@ -25,12 +19,10 @@ try {
         exit;
     }
 
-    // ---------- read and check the card (add / edit) ----------
     $name = test_input($_POST["card_name"]);
     $position = strtoupper(test_input($_POST["position"]));
     $positions = array("GK", "LB", "CB", "RB", "CDM", "CM", "CAM", "LW", "RW", "ST");
 
-    // rating + the 6 stats: each one must be a whole number from 1 to 99
     $numbers = array();
     $ok = true;
     foreach (array("rating", "pac", "dri", "sho", "def", "pas", "phy") as $field) {
@@ -50,7 +42,7 @@ try {
         exit;
     }
 
-    // ---------- UPDATE ----------
+    // UPDATE
     if ($action == "edit") {
         $stmt = $conn->prepare("UPDATE User_Card
                                 SET Card_Name = ?, Detailed_Position = ?, Rating = ?, PAC = ?, DRI = ?, SHO = ?, DEF = ?, PAS = ?, PHY = ?
@@ -61,12 +53,10 @@ try {
         exit;
     }
 
-    // ---------- INSERT (Card_ID is AUTO_INCREMENT, Created_At has a DEFAULT) ----------
     $stmt = $conn->prepare("INSERT INTO User_Card (User_ID, Card_Name, Detailed_Position, Rating, PAC, DRI, SHO, DEF, PAS, PHY)
                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
     $stmt->execute([$user_id, $name, $position, $numbers["rating"], $numbers["pac"], $numbers["dri"], $numbers["sho"],
                     $numbers["def"], $numbers["pas"], $numbers["phy"]]);
-    // lastInsertId() = the Card_ID MySQL just gave the new card -> open it
     header("Location: Make_card.php?edit=" . $conn->lastInsertId() . "&msg=saved");
     exit;
 } catch (PDOException $e) {

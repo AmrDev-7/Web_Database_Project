@@ -74,8 +74,6 @@ function addBadge(card, text, extraClass) {
   card.appendChild(badge);
 }
 
-
-
 slots.forEach(function (slot) {
   slot.dataset.label = slot.textContent;
 
@@ -107,8 +105,6 @@ function openStage(slot) {
   document.body.classList.add("stage-mode");
   $("#stage-view").hide().fadeIn(500);
 }
-
-
 
 choiceCards.forEach(function (card, i) {
   card.addEventListener("click", function () {
@@ -167,8 +163,6 @@ backBtn.addEventListener("click", function () {
   }
 });
 
-
-
 function showResults() {
   stageView.classList.add("hidden");
   document.body.classList.remove("stage-mode");
@@ -212,8 +206,6 @@ function showResults() {
   $("#results-view").hide().fadeIn(800);
 $(".full.winner").animate({ width: "140px" }, 600).animate({ width: "120px" }, 600);
 }
-
-
 
 againBtn.addEventListener("click", function () {
   Object.keys(picks).forEach(function (key) {

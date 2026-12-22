@@ -1,6 +1,4 @@
 <?php
-// Wins Award tab: display only. Forms send data to admin_wins_award_action.php.
-// Variable names start with winsAward because all admin tabs share admin.php.
 
 $winsAwardMsg = "";
 $winsAwardError = false;
@@ -40,7 +38,6 @@ $winsAwardButton = "Add win";
 $winsAwardPlayerName = "";
 $winsAwardName = "";
 
-// The Wins_Award primary key has two columns, so both IDs identify an edit row.
 if ($tab == "wins_award" && isset($_GET["edit_player"]) && isset($_GET["edit_award"])) {
     $winsAwardEditPlayerId = (int) $_GET["edit_player"];
     $winsAwardEditAwardId = (int) $_GET["edit_award"];

@@ -1,5 +1,3 @@
-// Users tab (admin_tabs/users.php)
-// 1) form validation before sending - the same rules as the Register page (lecture 7)
 function validateUser() {
     let form = document.forms["usersForm"];
     let action = form["action"].value;
@@ -19,7 +17,6 @@ function validateUser() {
         alert("Please enter a valid email");
         return false;
     }
-    // new user: password required; edit: empty = keep the old password
     if (action == "add" && password.length < 6) {
         alert("Password must be at least 6 characters");
         return false;
@@ -35,12 +32,10 @@ function validateUser() {
     return true;
 }
 
-// 2) jQuery effects (lecture 9)
 $(document).ready(function () {
     // the result message appears slowly
     $("#tab-users .admin-msg").hide().fadeIn(700);
 
-    // highlight the row under the mouse
     $("#tab-users .admin-table td").parent().on({
         mouseenter: function () {
             $(this).css("background-color", "#e8f1fb");

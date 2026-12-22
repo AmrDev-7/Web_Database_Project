@@ -1,6 +1,6 @@
 <?php
-require 'includes/auth.php';   // must be logged in -> gives $user_id, $username, $role
-require 'config/db.php';       // database connection -> $conn
+require 'includes/auth.php';
+require 'config/db.php';
 
 $positions = array(
     "LW" => "LW", "ST" => "ST", "RW" => "RW",

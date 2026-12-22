@@ -1,10 +1,7 @@
 <?php
-require 'includes/auth.php';   // must be logged in -> gives $user_id, $username, $role
-require 'config/db.php';       // database connection -> $conn
+require 'includes/auth.php';
+require 'config/db.php';
 
-// Step 3.1: the players come from the database (Player table) instead of the array in the JS file.
-// AS gives every column the same name the JS file already uses (name, club, goals, assists, price, img).
-// LEFT JOIN keeps the players who have no current team (retired legends): their club comes back as NULL.
 $players = $conn->query("SELECT CONCAT(p.First_Name, ' ', p.Last_Name) AS name,
                                 t.Team_Name AS club,
                                 p.Total_Career_Goals AS goals,
@@ -13,8 +10,6 @@ $players = $conn->query("SELECT CONCAT(p.First_Name, ' ', p.Last_Name) AS name,
                                 p.Image_URL AS img
                          FROM Player p LEFT JOIN Team t ON p.Current_Team_ID = t.Team_ID")->fetchAll(PDO::FETCH_ASSOC);
 
-// Step 3.2: this user's high score in every mode comes from the Game_Score table (not from the browser).
-// MAX(Score) + GROUP BY Game_Name = the best score of each mode, for this user only.
 $stmt = $conn->prepare("SELECT Game_Name, MAX(Score) AS best
                         FROM Game_Score
                         WHERE User_ID = ? AND Game_Name IN ('HL_Goals', 'HL_Assists', 'HL_Value')
@@ -22,7 +17,6 @@ $stmt = $conn->prepare("SELECT Game_Name, MAX(Score) AS best
 $stmt->execute([$user_id]);
 $bestRows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// put each best score under the mode name the JS file uses (goals, assists, price); 0 if never played
 $bestScores = ["goals" => 0, "assists" => 0, "price" => 0];
 foreach ($bestRows as $row) {
     switch ($row["Game_Name"]) {
@@ -38,7 +32,6 @@ foreach ($bestRows as $row) {
     }
 }
 
-// Step 3.3: save_score.php sends us back here with ?saved=1 after it saved the score
 $savedMsg = "";
 if (isset($_GET["saved"])) {
     $savedMsg = "Your score was saved!";
@@ -158,8 +151,6 @@ if (isset($_GET["saved"])) {
                 <span>Score: <strong id="FinalScore">0</strong></span>
                 <span>High Score: <strong id="FinalHighScore">0</strong></span>
             </div>
-            <!-- Step 3.3: send the score to save_score.php (like the lab: a form sent to a PHP file).
-                 The JS fills the 2 hidden inputs when the game ends. -->
             <form action="save_score.php" method="post" class="SaveScoreForm">
                 <input type="hidden" name="game_name" id="GameNameInput" value="HL_Goals">
                 <input type="hidden" name="score" id="ScoreInput" value="0">
@@ -170,7 +161,6 @@ if (isset($_GET["saved"])) {
         </div>
     </div>
 
-    <!-- the players from the database, as a JavaScript array, BEFORE the game file that uses them -->
     <script>
         const players = <?php echo json_encode($players); ?>;
         const savedBest = <?php echo json_encode($bestScores); ?>;

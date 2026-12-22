@@ -16,7 +16,6 @@ $(document).ready(function () {
     for (let i = 0; i < names.length; i++) {
         addTab(names[i]);
     }
-    // an unknown ?tab= opens the first tab
     if (names.indexOf(currentTab) == -1) {
         openTab("stadium");
     } else {

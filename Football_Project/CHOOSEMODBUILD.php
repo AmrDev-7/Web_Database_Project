@@ -28,7 +28,6 @@ try {
             $openQuery->execute([$squadID, $user_id]);
             $openedSquad = $openQuery->fetch(PDO::FETCH_ASSOC);
             if ($openedSquad) {
-                // Get the players of this squad
                 $playersQuery = $conn->prepare("
                     SELECT
                         Squad_Player.Slot_Position,

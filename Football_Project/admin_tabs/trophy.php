@@ -1,12 +1,6 @@
 <?php
-// ============================================================
-// Admin tab: TROPHY - DISPLAY ONLY  (Martinous)
-// Included by admin.php, so $conn and $tab already exist.
-// The forms go to admin_trophy_action.php, which comes back with ?tab=trophy&msg=...
-// Variable names start with "trophy" because all tabs run inside the same page.
-// ============================================================
 
-// ---------- 1) messages ----------
+// 1) messages
 $trophyMsg = "";
 $trophyError = false;
 if ($tab == "trophy" && isset($_GET["msg"])) {
@@ -38,15 +32,13 @@ if ($tab == "trophy" && isset($_GET["msg"])) {
     }
 }
 
-// the 4 categories allowed by the CHECK in the database
 $trophyCategories = array("League", "Domestic Cup", "Super Cup", "European");
 
-// ---------- 2) empty form (add mode) ----------
 $trophyForm = array("Trophy_ID" => "", "Trophy_Name" => "", "Category" => "");
 $trophyAction = "add";
 $trophyButton = "Add trophy";
 
-// ---------- 3) edit mode ----------
+// 3) edit mode
 if ($tab == "trophy" && isset($_GET["edit"])) {
     $trophyStmt = $conn->prepare("SELECT * FROM Trophy WHERE Trophy_ID = ?");
     $trophyStmt->execute([(int) $_GET["edit"]]);
@@ -58,7 +50,6 @@ if ($tab == "trophy" && isset($_GET["edit"])) {
     }
 }
 
-// ---------- 4) all trophies + how many clubs won each one (LEFT JOIN: a trophy with no winners shows 0) ----------
 $trophyRows = $conn->query("SELECT t.Trophy_ID, t.Trophy_Name, t.Category, COUNT(w.Team_ID) AS Clubs
                             FROM Trophy t
                             LEFT JOIN Wins_Trophy w ON t.Trophy_ID = w.Trophy_ID
@@ -78,7 +69,6 @@ $trophyRows = $conn->query("SELECT t.Trophy_ID, t.Trophy_Name, t.Category, COUNT
         <input type="hidden" name="action" value="<?php echo $trophyAction; ?>">
 
         <label>ID
-            <!-- edit: the ID is the PRIMARY KEY, so it is shown but cannot be changed -->
             <input type="number" name="id" min="1" value="<?php echo $trophyForm["Trophy_ID"]; ?>"
                 <?php if ($trophyAction == "edit") { echo "readonly"; } ?>>
         </label>

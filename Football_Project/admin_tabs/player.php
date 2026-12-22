@@ -1,6 +1,4 @@
 <?php
-// Player tab: display only. The forms send data to admin_player_action.php.
-// Variable names start with player because admin tabs share the same page.
 
 $playerMsg = "";
 $playerError = false;

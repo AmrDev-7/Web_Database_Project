@@ -1,4 +1,3 @@
-// Player tab validation and jQuery effects.
 function validatePlayer() {
     var form = document.forms["playerForm"];
     var id = form["id"].value;

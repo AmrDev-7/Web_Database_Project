@@ -237,7 +237,6 @@ function selectSlot(slot, pos) {
     get("rate" + slot).style.color = "#ffd700";
     get("name" + slot).innerHTML = names[p];
 
-    // Show the player's image inside the selected pitch card
     if (imageUrls[p] != "") {
         $("#slot" + slot).prepend(
             '<img class="pitchPhoto" src="' + imageUrls[p] + '" alt="">'
@@ -331,7 +330,6 @@ function resetGame() {
         get("name" + i).innerHTML = "Pick";
         get("slot" + i).className = "card";
 
-        // Remove the old player image when resetting
         $("#slot" + i + " .pitchPhoto").remove();
     }
 

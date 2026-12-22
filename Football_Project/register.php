@@ -1,14 +1,8 @@
 <?php
-// Register page (DISPLAY ONLY): shows the form.
-// The form is sent to register_action.php, which checks the data and saves the new user (like our lab: form.html -> insert.php).
 require 'config/db.php';
 
-// Favorite_Team_ID is required (NOT NULL) in the Users table, so the user must choose a team.
-// SELECT the teams to fill the drop-down list.
 $teams = $conn->query("SELECT Team_ID, Team_Name FROM Team ORDER BY Team_Name")->fetchAll(PDO::FETCH_ASSOC);
 
-// If register_action.php found a problem, it sends us back here with ?error=CODE in the link.
-// Turn the short code into a message for the user.
 $error = "";
 if (isset($_GET["error"])) {
     switch ($_GET["error"]) {

@@ -49,8 +49,8 @@ if (!$players) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Build Your Squad | Football Zone</title>
-    <link rel="stylesheet" href="CSS/Build_team.css">
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/Build_team.css">
 </head>
 <body>
     <?php include 'includes/navbar.php'; ?>

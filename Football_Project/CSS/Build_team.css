@@ -3,17 +3,6 @@
     padding: 0;
     font-family: Arial, sans-serif;
 }
-#navbar,
-#navbar * {
-    box-sizing: content-box;
-}
-body {
-    padding: 2vh 16px;
-    background-image: linear-gradient(rgba(5, 10, 18, 0.72), rgba(5, 10, 18, 0.88)), url("https://png.pngtree.com/thumb_back/fw800/background/20260613/pngtree-epic-football-stadium-background-at-sunset-professional-soccer-arena-scene-sports-image_21920449.webp");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
 .allside {
     width: 100%;
 }
@@ -89,7 +78,7 @@ body {
     width: 60px;
     background: linear-gradient(180deg, #2b3440, #12171e);
     border: 1px solid rgba(255, 255, 255, 0.25);
-    border-bottom: 2px solid #ffd700;
+    border-bottom: 2px solid #00c3ff;
     border-radius: 6px;
     color: white;
     font-size: 1.3vh;
@@ -106,8 +95,8 @@ body {
     height: 90vh;
     padding: 2vh 14px;
     background: linear-gradient(180deg, rgba(16, 22, 32, 0.94), rgba(9, 13, 20, 0.97));
-    border: 1px solid rgba(255, 215, 0, 0.35);
-    border-top: 3px solid #ffd700;
+    border: 1px solid rgba(0, 195, 255, 0.35);
+    border-top: 3px solid #00c3ff;
     border-radius: 16px;
     text-align: center;
     color: white;
@@ -136,13 +125,13 @@ body {
 }
 .ratNum {
     font-size: 3.2vh;
-    color: #38e56e;
+    color: #22c55e;
     text-shadow: 0 0 12px rgba(56, 229, 110, 0.45);
 }
 .targetNum {
     font-size: 3.2vh;
-    color: #ffd700;
-    text-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+    color: #00c3ff;
+    text-shadow: 0 0 12px rgba(0, 195, 255, 0.45);
 }
 .chooseboerd {
     background: linear-gradient(180deg, #0b1017, #111822);
@@ -153,12 +142,12 @@ body {
 }
 .chooseplayer {
     font-size: 1.4vh;
-    color: #ffd700;
-    background: linear-gradient(90deg, rgba(255, 215, 0, 0.08), rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.08));
+    color: #00c3ff;
+    background: linear-gradient(90deg, rgba(0, 195, 255, 0.08), rgba(0, 195, 255, 0.2), rgba(0, 195, 255, 0.08));
     padding-top: 0.8vh;
     padding-bottom: 0.8vh;
     margin-bottom: 1.2vh;
-    border: 1px solid rgba(255, 215, 0, 0.4);
+    border: 1px solid rgba(0, 195, 255, 0.4);
     border-radius: 8px;
 }
 .pick {
@@ -176,7 +165,7 @@ body {
 }
 .pickRate {
     font-size: 2.4vh;
-    color: #ffd700;
+    color: #00c3ff;
     margin-bottom: 0.3vh;
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
 }
@@ -211,7 +200,7 @@ body {
     position: relative;
     z-index: 20;
     transform: translateX(-16px) scale(1.16);
-    filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.95));
+    filter: drop-shadow(0 0 16px rgba(0, 195, 255, 0.95));
 }
 .pickDim {
     opacity: 0.4;
@@ -268,8 +257,8 @@ body {
     cursor: pointer;
 }
 .backBtn:hover {
-    color: #ffd700;
-    border-color: #ffd700;
+    color: #00c3ff;
+    border-color: #00c3ff;
 }
 .modalOverlay {
     position: fixed;
@@ -288,7 +277,7 @@ body {
     margin-top: 28vh;
     padding: 32px 26px;
     background: linear-gradient(180deg, #161f2c, #0a0f16);
-    border: 2px solid #ffd700;
+    border: 2px solid #00c3ff;
     border-radius: 16px;
     text-align: center;
     color: white;
@@ -327,8 +316,8 @@ body {
     cursor: pointer;
 }
 .modalBackBtn:hover {
-    border-color: #ffd700;
-    color: #ffd700;
+    border-color: #00c3ff;
+    color: #00c3ff;
 }
 .card {
     width: 118px;

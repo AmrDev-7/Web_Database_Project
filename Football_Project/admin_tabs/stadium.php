@@ -1,13 +1,5 @@
 <?php
-// ============================================================
-// Admin tab: STADIUM - DISPLAY ONLY  (model tab - copy this file for your own table)
-// Included by admin.php, so $conn and $tab already exist.
-// The forms are sent to admin_stadium_action.php, which does INSERT / UPDATE / DELETE
-// and comes back here with ?msg=... (like our lab: form.html -> insert.php).
-// Variable names start with "stadium" because all tabs run inside the same page.
-// ============================================================
 
-// ---------- 1) message coming back from admin_stadium_action.php ----------
 $stadiumMsg = "";
 $stadiumError = false;
 if ($tab == "stadium" && isset($_GET["msg"])) {
@@ -39,7 +31,6 @@ if ($tab == "stadium" && isset($_GET["msg"])) {
     }
 }
 
-// ---------- 2) edit mode: fill the form with the chosen row (admin.php?tab=stadium&edit=ID) ----------
 $stadiumForm = ["Stadium_ID" => "", "Stadium_Name" => "", "City" => "", "Capacity" => ""];
 $stadiumAction = "add";
 $stadiumButton = "Add stadium";
@@ -55,7 +46,6 @@ if ($tab == "stadium" && isset($_GET["edit"])) {
     }
 }
 
-// ---------- 3) read all rows for the table (SELECT) ----------
 $stadiums = $conn->query("SELECT * FROM Stadium ORDER BY Stadium_ID")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -68,7 +58,6 @@ $stadiums = $conn->query("SELECT * FROM Stadium ORDER BY Stadium_ID")->fetchAll(
         </p>
     <?php } ?>
 
-    <!-- Add / Edit form (INSERT or UPDATE) -->
     <form class="admin-form" name="stadiumForm" method="post" action="admin_stadium_action.php"
         onsubmit="return validateStadium()">
         <input type="hidden" name="action" value="<?php echo $stadiumAction; ?>">
@@ -93,7 +82,6 @@ $stadiums = $conn->query("SELECT * FROM Stadium ORDER BY Stadium_ID")->fetchAll(
         <?php } ?>
     </form>
 
-    <!-- All rows (SELECT) + Edit / Delete -->
     <table class="admin-table">
         <tr>
             <th>ID</th>

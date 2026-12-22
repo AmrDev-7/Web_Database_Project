@@ -1,4 +1,3 @@
-// Player Award tab validation and jQuery effects.
 function validatePlayerAward() {
     var form = document.forms["playerAwardForm"];
     var id = form["id"].value;

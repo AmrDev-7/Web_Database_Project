@@ -1,5 +1,3 @@
-// Team tab (admin_tabs/team.php)
-// 1) form validation before sending (lecture 7: document.forms)
 function validateTeam() {
     let form = document.forms["teamForm"];
     let id = form["id"].value;
@@ -27,12 +25,10 @@ function validateTeam() {
     return true;
 }
 
-// 2) jQuery effects (lecture 9)
 $(document).ready(function () {
     // the result message appears slowly
     $("#tab-team .admin-msg").hide().fadeIn(700);
 
-    // highlight the row under the mouse
     $("#tab-team .admin-table td").parent().on({
         mouseenter: function () {
             $(this).css("background-color", "#e8f1fb");

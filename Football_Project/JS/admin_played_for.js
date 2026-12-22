@@ -1,5 +1,3 @@
-// Played For tab (admin_tabs/played_for.php) - Kareem
-// 1) form validation before sending (lecture 7: document.forms)
 function validatePlayedFor() {
     let form = document.forms["playedForForm"];
     let start = form["start_date"].value;
@@ -9,7 +7,6 @@ function validatePlayedFor() {
         alert("Please choose the player, the team and the start date");
         return false;
     }
-    // dates written as YYYY-MM-DD can be compared as text
     if (end != "" && end <= start) {
         alert("End date must be after the start date (or leave it empty)");
         return false;
@@ -21,7 +18,6 @@ function validatePlayedFor() {
     return true;
 }
 
-// 2) jQuery effects (lecture 9)
 $(document).ready(function () {
     $("#tab-played-for .admin-msg").hide().fadeIn(700);
 

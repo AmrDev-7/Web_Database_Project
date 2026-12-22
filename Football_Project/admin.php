@@ -2,7 +2,6 @@
 require 'includes/admin_check.php';
 require 'config/db.php';
 
-// name of each tab file => text on its button
 $adminTabs = array(
     "stadium" => "Stadiums",
     "team" => "Teams",
@@ -17,7 +16,6 @@ $adminTabs = array(
     "wins_trophy" => "Trophy Winners"
 );
 
-// which tab to show (stays the same after a form is sent)
 $tab = "stadium";
 if (isset($_GET["tab"])) {
     $tab = $_GET["tab"];

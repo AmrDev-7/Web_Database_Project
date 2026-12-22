@@ -1,38 +1,24 @@
-/* خلفية الصفحة باللون الأزرق الغامق زي الـ Navbar */
-body {
-    background-color: #0f172a;
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    padding: 0;
-    color: white;
-}
-
-/* الهيدر العلوي بلون أزرق متناسق */
 .header {
     background-color: #1e293b;
     padding-top: 20px;
     padding-bottom: 20px;
     text-align: center;
-    border-bottom: 3px solid #d4af37;
+    border-bottom: 3px solid #00c3ff;
 }
 
 .header h1 {
-    color: #f3d066;
-    font-size: 32px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    text-shadow: 2px 2px black;
     margin: 0;
 }
 
 .header p {
-    color: #cbd5e1;
+    color: #d1d5db;
     font-size: 15px;
     margin-top: 8px;
     margin-bottom: 0;
 }
 
-/* حاوية الكارت */
 .card-template {
     position: relative;
     width: 320px;
@@ -50,7 +36,6 @@ body {
     height: 100%;
 }
 
-/* الخانات جوه الكارت */
 .card-template input {
     background: transparent;
     border: none;
@@ -58,8 +43,6 @@ body {
     color: #2b2109;
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
-    /* cancel the global input rule of style.css (margin 20px, width 85%, shadow, round corners),
-       otherwise the stats are pushed down out of the card */
     margin: 0;
     padding: 0;
     box-shadow: none;
@@ -94,7 +77,6 @@ body {
     text-transform: uppercase;
 }
 
-/* مكان الصورة وزرار الحذف */
 .photo-wrapper {
     position: absolute;
     top: 55px;
@@ -171,12 +153,9 @@ body {
     font-size: 16px;
 }
 
-/* أزرار التحكم تحت الكارت */
 .actions-box {
     text-align: center;
     margin-bottom: 30px;
-    /* the card stats (position: absolute) reach a little below the card because of the
-       global input margin in style.css; this keeps the buttons on top so they can be clicked */
     position: relative;
     z-index: 2;
 }
@@ -197,8 +176,8 @@ body {
 
 #random-btn {
     background-color: #1e293b;
-    color: #f3d066;
-    border: 2px solid #d4af37;
+    color: #00c3ff;
+    border: 2px solid #00c3ff;
 }
 
 #random-btn:hover {
@@ -206,16 +185,15 @@ body {
 }
 
 #download-btn {
-    background-color: #d4af37;
+    background-color: #00c3ff;
     color: #2b2109;
     border: 2px solid #2b2109;
 }
 
 #download-btn:hover {
-    background-color: #f3d066;
+    background-color: #00c3ff;
 }
 
-/* صندوق التعليمات */
 .tips-box {
     width: 340px;
     margin-left: auto;
@@ -223,11 +201,11 @@ body {
     margin-bottom: 40px;
     background-color: #1e293b;
     padding: 15px 25px;
-    border-left: 4px solid #d4af37;
+    border-left: 4px solid #00c3ff;
 }
 
 .tips-box h3 {
-    color: #f3d066;
+    color: #00c3ff;
     margin-top: 0;
     margin-bottom: 10px;
 }
@@ -236,7 +214,7 @@ body {
     list-style-type: square;
     padding-left: 20px;
     margin: 0;
-    color: #cbd5e1;
+    color: #d1d5db;
     font-size: 14px;
 }
 
@@ -244,7 +222,6 @@ body {
     margin-bottom: 6px;
 }
 
-/* ===== Save Card + My Cards (User_Card in the database) ===== */
 #save-btn {
     background-color: #16a34a;
     color: white;
@@ -276,12 +253,12 @@ body {
 /* "Editing your card" line */
 .edit-note {
     text-align: center;
-    color: #cbd5e1;
+    color: #d1d5db;
     margin: 15px 0 0 0;
 }
 
 .edit-note a {
-    color: #f3d066;
+    color: #00c3ff;
     margin-left: 10px;
 }
 
@@ -294,12 +271,12 @@ body {
 }
 
 .my-cards h2 {
-    color: #f3d066;
+    color: #00c3ff;
     letter-spacing: 2px;
 }
 
 .no-cards {
-    color: #cbd5e1;
+    color: #d1d5db;
 }
 
 .cards-list {
@@ -313,16 +290,15 @@ body {
     width: 130px;
     margin-top: 8px;
     padding: 12px 8px;
-    background-color: #d4af37;
+    background-color: #00c3ff;
     color: #2b2109;
-    border: 2px solid #f3d066;
+    border: 2px solid #00c3ff;
     border-radius: 10px;
 }
 
-/* the card that is open right now */
 .mini-card-open {
     border-color: white;
-    box-shadow: 0 0 12px #f3d066;
+    box-shadow: 0 0 12px #00c3ff;
 }
 
 .mini-rating {
@@ -359,7 +335,7 @@ body {
 
 .mini-open {
     background-color: #1e293b;
-    color: #f3d066;
+    color: #00c3ff;
 }
 
 .mini-delete {

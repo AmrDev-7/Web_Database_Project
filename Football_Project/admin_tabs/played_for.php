@@ -1,13 +1,6 @@
 <?php
-// ============================================================
-// Admin tab: PLAYED FOR - DISPLAY ONLY  (Kareem)
-// Included by admin.php, so $conn and $tab already exist.
-// The forms go to admin_played_for_action.php, which comes back with ?msg=...
-// PRIMARY KEY = (Player_ID, Team_ID, Start_Date): Edit and Delete send all 3.
-// Variable names start with "playedFor" because all tabs run inside the same page.
-// ============================================================
 
-// ---------- 1) messages ----------
+// 1) messages
 $playedForMsg = "";
 $playedForError = false;
 if ($tab == "played_for" && isset($_GET["msg"])) {
@@ -39,7 +32,6 @@ if ($tab == "played_for" && isset($_GET["msg"])) {
     }
 }
 
-// ---------- 2) empty form (add mode) ----------
 $playedForForm = [
     "Player_ID" => "", "Team_ID" => "", "Start_Date" => "", "End_Date" => "",
     "Matches_Played_With_Team" => 0, "Goals_With_Team" => 0, "Assists_With_Team" => 0
@@ -47,7 +39,6 @@ $playedForForm = [
 $playedForAction = "add";
 $playedForButton = "Add record";
 
-// ---------- 3) edit mode: the 3 key values come in the link ----------
 if ($tab == "played_for" && isset($_GET["edit"])) {
     $stmt = $conn->prepare("SELECT * FROM Played_For WHERE Player_ID = ? AND Team_ID = ? AND Start_Date = ?");
     $stmt->execute([(int) $_GET["player_id"], (int) $_GET["team_id"], $_GET["start_date"]]);
@@ -59,12 +50,11 @@ if ($tab == "played_for" && isset($_GET["edit"])) {
     }
 }
 
-// ---------- 4) names for the drop-downs ----------
+// 4) names for the drop-downs
 $playedForPlayers = $conn->query("SELECT Player_ID, CONCAT(First_Name, ' ', Last_Name) AS Player_Name
                                   FROM Player ORDER BY Last_Name")->fetchAll(PDO::FETCH_ASSOC);
 $playedForTeams = $conn->query("SELECT Team_ID, Team_Name FROM Team ORDER BY Team_Name")->fetchAll(PDO::FETCH_ASSOC);
 
-// ---------- 5) all records with the player and team names (JOIN) ----------
 $playedForRows = $conn->query("SELECT pf.*, CONCAT(p.First_Name, ' ', p.Last_Name) AS Player_Name, t.Team_Name
                                FROM Played_For pf
                                JOIN Player p ON pf.Player_ID = p.Player_ID
@@ -87,7 +77,6 @@ $playedForRows = $conn->query("SELECT pf.*, CONCAT(p.First_Name, ' ', p.Last_Nam
         <input type="hidden" name="action" value="<?php echo $playedForAction; ?>">
 
         <?php if ($playedForAction == "edit") { ?>
-            <!-- edit: the 3 key columns cannot change (they find the row), so they are sent hidden and only shown -->
             <input type="hidden" name="player_id" value="<?php echo $playedForForm["Player_ID"]; ?>">
             <input type="hidden" name="team_id" value="<?php echo $playedForForm["Team_ID"]; ?>">
             <input type="hidden" name="start_date" value="<?php echo $playedForForm["Start_Date"]; ?>">

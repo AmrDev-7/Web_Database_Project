@@ -27,7 +27,6 @@ try {
     $matches = (int) $_POST["matches"];
     $wins = (int) $_POST["wins"];
     $image = test_input($_POST["image"]);
-    // no photo -> NULL in the database (not an empty text)
     if ($image == "") {
         $image = null;
     }

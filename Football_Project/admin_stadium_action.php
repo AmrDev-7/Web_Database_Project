@@ -1,12 +1,5 @@
 <?php
-// ============================================================
-// Admin action: STADIUM  (model action file - copy it for your own table)
-// Receives the forms of admin_tabs/stadium.php (action="admin_stadium_action.php", method="post"),
-// does INSERT / UPDATE / DELETE, then goes back to the Admin page with a short message code:
-//     admin.php?tab=stadium&msg=added | updated | deleted | invalid | duplicate | used | error
-// It shows nothing itself (like our lab's insert.php).
-// ============================================================
-require 'includes/admin_check.php';   // only admins
+require 'includes/admin_check.php';
 require 'config/db.php';
 
 $back = "admin.php?tab=stadium&msg=";
@@ -27,7 +20,6 @@ try {
         exit;
     }
 
-    // add / edit: check the inputs on the server too (the user can switch JavaScript off)
     $name = test_input($_POST["name"]);
     $city = test_input($_POST["city"]);
     $capacity = (int) $_POST["capacity"];
@@ -48,7 +40,6 @@ try {
     }
     exit;
 } catch (PDOException $e) {
-    // MySQL error 1062 = the ID or the name already exists, 1451 = a team uses this stadium
     $text = $e->getMessage();
     if (strpos($text, "1062") !== false) {
         header("Location: " . $back . "duplicate");

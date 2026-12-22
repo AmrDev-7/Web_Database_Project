@@ -1,6 +1,4 @@
 <?php
-// Player Award tab: display only. The forms send data to admin_player_award_action.php.
-// Variable names start with playerAward because admin tabs share the same page.
 
 $playerAwardMsg = "";
 $playerAwardError = false;

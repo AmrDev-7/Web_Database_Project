@@ -4,20 +4,11 @@
     box-sizing: border-box;
 }
 
-#navbar,
-#navbar * {
-    box-sizing: content-box;
-}
-
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #050f2d, #0a2054, #050f2d);
-    color: #ffffff;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 30px 15px;
 }
 
 .game-container {
@@ -34,11 +25,8 @@ body {
 }
 
 h1 {
-    color: #ffffff;
-    font-size: 38px;
     margin-bottom: 12px;
     text-transform: uppercase;
-    text-shadow: 0 0 12px rgba(0, 195, 255, 0.7);
 }
 
 .game-container>p {

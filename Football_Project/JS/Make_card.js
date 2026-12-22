@@ -7,7 +7,7 @@ const downloadBtn = document.getElementById("download-btn");
 const randomBtn = document.getElementById("random-btn");
 const cardElement = document.getElementById("card-to-download");
 
-// 1. رفع وعرض الصورة
+// 1) Photo
 function showPhoto(file) {
     if (file && file.type.startsWith("image/")) {
         cardPhoto.src = URL.createObjectURL(file);
@@ -47,7 +47,7 @@ dropArea.addEventListener("drop", function (e) {
     showPhoto(file);
 });
 
-// 2. لعبة توليد كارت عشوائي (Random Stats & Position)
+// 2) Random card
 randomBtn.addEventListener("click", function () {
     const positions = ["ST", "LW", "RW", "CAM", "CM", "CDM", "CB", "LB", "RB", "GK"];
     const randomPos = positions[Math.floor(Math.random() * positions.length)];
@@ -57,20 +57,17 @@ randomBtn.addEventListener("click", function () {
     let total = 0;
 
     statInputs.forEach(function (input) {
-        // رقم عشوائي بين 65 و 99
         const randomStat = Math.floor(Math.random() * 35) + 65;
         input.value = randomStat;
         total += randomStat;
     });
 
-    // حساب التقييم الكلي بناءً على الطاقات العشوائية
     document.getElementById("card-ovr").value = Math.round(total / 6);
 
-    // jQuery: the card fades out and back in, like a new card was drawn
     $("#card-to-download").stop(true, true).fadeTo(150, 0.3).fadeTo(350, 1);
 });
 
-// 3. تحميل الكارت كصورة PNG
+// 3) Download card
 downloadBtn.addEventListener("click", function () {
     const wasRemoveVisible = removeBtn.style.display === "block";
     removeBtn.style.display = "none";
@@ -93,8 +90,6 @@ downloadBtn.addEventListener("click", function () {
     });
 });
 
-// 4. Save Card: copy the card values into the hidden inputs of the form, then check them
-//    (the form goes to card_action.php -> INSERT or UPDATE in the User_Card table)
 function fillAndCheckCard() {
     const form = document.forms["saveCardForm"];
     const name = document.getElementById("card-name").value.trim();
@@ -127,7 +122,6 @@ function fillAndCheckCard() {
     return true;
 }
 
-// shows the problem and shakes the card (jQuery animate), then stops the form
 function cardProblem(text) {
     alert(text);
     $("#card-to-download").stop(true, true)
@@ -138,16 +132,13 @@ function cardProblem(text) {
 
 // 5. jQuery effects
 $(document).ready(function () {
-    // the card appears slowly, then the message slides down
     $("#card-to-download").hide().fadeIn(700);
     $(".card-msg").hide().slideDown(500);
 
-    // my saved cards appear one after another
     $(".mini-card").each(function (i) {
         $(this).hide().delay(150 * i).fadeIn(400);
     });
 
-    // a saved card moves up a little when the mouse is on it
     $(".mini-card").on({
         mouseenter: function () {
             $(this).stop().animate({ marginTop: "0px" }, 150);

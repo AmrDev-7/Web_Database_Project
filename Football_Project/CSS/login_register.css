@@ -1,12 +1,6 @@
-/* ============================================================
-   Login / Register page (Login.php + register.php count as one page)
-   Loaded AFTER style.css, so these rules can change the general ones.
-   Moved here from style.css in step 1.5; style.css keeps only what
-   every page uses (navbar, body, general input / label / button).
-   ============================================================ */
 
 .login_containor {
-    min-height: 700px;     /* min-height (not height): the Register form is taller than 700px and was going under the navbar */
+    min-height: 700px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -28,16 +22,6 @@
     background-image: url(../images/navbar_background.jpg);
     background-size: cover;
     border-radius: 10px;
-}
-
-.login_body,
-.register_body {
-    background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("../images/background.jpg");
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
 }
 
 .buttons-container {
@@ -66,7 +50,6 @@ a.change:hover {
     margin-bottom: 20px;
 }
 
-
 .input-box input {
     width: 70%;
     padding: 12px 45px 12px 15px;
@@ -79,13 +62,11 @@ a.change:hover {
     transition: 0.3s ease;
 }
 
-
 .input-box input:focus,
 .input-box input:hover {
     border-color: #00c3ff;
     box-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
 }
-
 
 .input-box i {
     position: absolute;
@@ -96,22 +77,18 @@ a.change:hover {
     font-size: 18px;
 }
 
-/* login error message (Login.php) */
 .login_error {
     color: #ff6b6b;
     font-weight: bold;
     margin-bottom: 10px;
 }
 
-
-/* success message (Login.php after Register) */
 .login_success {
     color: #4cd964;
     font-weight: bold;
     margin-bottom: 10px;
 }
 
-/* Favorite team list (register.php): same look as the text boxes */
 .input-box select {
     box-sizing: content-box;
     width: 70%;
@@ -133,8 +110,35 @@ a.change:hover {
     box-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
 }
 
-/* the opened list: dark background so the white names can be read */
 .input-box select option {
     background-color: #0a1a4a;
     color: #ffffff;
+}
+
+.login_containor input {
+    border: 3px solid darkblue;
+    box-shadow: 1px 4px 8px rgba(2, 9, 17, 0.5);
+    padding: 4px;
+    width: 85%;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+.login_containor input[type="submit"] {
+    background-color: rgb(4, 4, 146);
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 90%;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login_containor input[type="submit"]:hover {
+    transform: scale(1.1);
+}
+
+.login_containor label {
+    color: white;
 }

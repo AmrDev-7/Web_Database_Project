@@ -12,7 +12,6 @@ function showQuestion() {
     document.getElementById("score").innerHTML =
         "Score: " + score;
 
-    // the photo path comes from Player.Image_URL; if the file is missing, show the site logo
     let photo = document.getElementById("playerPhoto");
     photo.onerror = function () {
         photo.onerror = null;
@@ -20,7 +19,6 @@ function showQuestion() {
     };
     photo.src = players[currentQuestion].Image_URL;
 
-    // jQuery: the new photo appears slowly (fadeTo)
     $("#playerPhoto").css("opacity", 0).fadeTo(600, 1);
 
     for (let i = 0; i < 4; i++) {
@@ -88,13 +86,11 @@ function checkAnswer(choice) {
 
         document.getElementById("restartButton").hidden = false;
 
-        // put the score in the hidden input of the Save Score form and show the form
         document.getElementById("scoreInput").value = score;
         document.getElementById("saveScoreForm").hidden = false;
         $("#saveScoreForm, #restartButton").hide().slideDown(500);
     }
 
-    // jQuery: the result text appears slowly, the Next button slides down
     $("#result").hide().fadeIn(400);
     if (currentQuestion < 4) {
         $("#nextButton").hide().slideDown(400);
@@ -105,14 +101,12 @@ function showHint() {
 
     let team = players[currentQuestion].Team_Name;
 
-    // retired players have no current team (NULL)
     if (team === null) {
         team = "Retired";
     }
 
     document.getElementById("hint").innerHTML = "Club: " + team;
 
-    // jQuery: the hint appears slowly
     $("#hint").hide().fadeIn(500);
 }
 
@@ -130,7 +124,6 @@ function restartGame() {
 
 showQuestion();
 
-// the saved message (after save_score.php) slides down
 $(document).ready(function () {
     $(".saved-msg").hide().slideDown(600);
 });

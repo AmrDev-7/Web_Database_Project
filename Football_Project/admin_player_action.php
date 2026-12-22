@@ -1,5 +1,4 @@
 <?php
-// Player action file: receives add, edit and delete forms from admin_tabs/player.php.
 require 'includes/admin_check.php';
 require 'config/db.php';
 
