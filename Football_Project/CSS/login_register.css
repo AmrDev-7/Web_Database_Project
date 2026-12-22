@@ -1,0 +1,140 @@
+/* ============================================================
+   Login / Register page (Login.php + register.php count as one page)
+   Loaded AFTER style.css, so these rules can change the general ones.
+   Moved here from style.css in step 1.5; style.css keeps only what
+   every page uses (navbar, body, general input / label / button).
+   ============================================================ */
+
+.login_containor {
+    min-height: 700px;     /* min-height (not height): the Register form is taller than 700px and was going under the navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.login_containor h1 {
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+
+.login_fieldset,
+.register_fieldset {
+    border: none;
+    padding: 30px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+    background-image: url(../images/navbar_background.jpg);
+    background-size: cover;
+    border-radius: 10px;
+}
+
+.login_body,
+.register_body {
+    background-image: linear-gradient(rgba(5, 15, 45, 0.7), rgba(5, 15, 45, 0.8)), url("../images/background.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.change {
+    color: white;
+    font-size: 14px;
+    margin-top: 10px;
+    font-style: italic;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+a.change:hover {
+    color: rgb(0, 0, 255);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+
+.input-box input {
+    width: 70%;
+    padding: 12px 45px 12px 15px;
+    background: rgba(2, 11, 45, 0.6);
+    border: 1px solid rgba(0, 195, 255, 0.3);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+
+.input-box input:focus,
+.input-box input:hover {
+    border-color: #00c3ff;
+    box-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
+}
+
+
+.input-box i {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #93c5fd;
+    font-size: 18px;
+}
+
+/* login error message (Login.php) */
+.login_error {
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+/* success message (Login.php after Register) */
+.login_success {
+    color: #4cd964;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Favorite team list (register.php): same look as the text boxes */
+.input-box select {
+    box-sizing: content-box;
+    width: 70%;
+    margin: 20px;
+    padding: 12px 45px 12px 15px;
+    background: rgba(2, 11, 45, 0.6);
+    border: 1px solid rgba(0, 195, 255, 0.3);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.input-box select:focus,
+.input-box select:hover {
+    border-color: #00c3ff;
+    box-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
+}
+
+/* the opened list: dark background so the white names can be read */
+.input-box select option {
+    background-color: #0a1a4a;
+    color: #ffffff;
+}

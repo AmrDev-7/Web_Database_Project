@@ -48,6 +48,7 @@ if (isset($_GET["error"])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Football League</title>
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/login_register.css">
     <script src="JS/main.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -89,7 +90,8 @@ if (isset($_GET["error"])) {
                         <option value="">-- choose your team --</option>
                         <?php foreach ($teams as $team) { ?>
                             <option value="<?php echo $team["Team_ID"]; ?>">
-                                <?php echo htmlspecialchars($team["Team_Name"]); ?></option>
+                                <?php echo htmlspecialchars($team["Team_Name"]); ?>
+                            </option>
                         <?php } ?>
                     </select>
                 </div>
