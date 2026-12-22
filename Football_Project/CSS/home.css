@@ -173,3 +173,6 @@ h1 {
   margin: 0 auto 45px;
   border-radius: 18px;
 }
+.info h3 {
+  cursor: pointer;
+}

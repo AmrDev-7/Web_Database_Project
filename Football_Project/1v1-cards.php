@@ -1,6 +1,32 @@
 <?php
 require 'includes/auth.php';   // must be logged in -> gives $user_id, $username, $role
 require 'config/db.php';       // database connection -> $conn
+
+$positions = array(
+    "LW" => "LW", "ST" => "ST", "RW" => "RW",
+    "CM1" => "CM", "CAM" => "CAM", "CM2" => "CM",
+    "LB" => "LB", "CB1" => "CB", "CB2" => "CB", "RB" => "RB",
+    "GK" => "GK"
+);
+$playersByPosition = array();
+
+try {
+    $stmt = $conn->prepare("SELECT CONCAT(p.First_Name, ' ', p.Last_Name) AS name,
+            t.Team_Name AS club,
+            p.Overall_Rating AS rating,
+            p.Image_URL AS photo
+        FROM Player p
+        LEFT JOIN Team t ON p.Current_Team_ID = t.Team_ID
+        WHERE p.Detailed_Position = ?");
+
+    foreach ($positions as $slotName => $position) {
+        $stmt->execute([$position]);
+        $playersByPosition[$slotName] = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+} catch (PDOException $e) {
+    echo "Could not load the players.";
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +38,7 @@ require 'config/db.php';       // database connection -> $conn
   <link rel="stylesheet" href="CSS/style.css">
   <link rel="stylesheet" href="CSS/1v1-cards.css">
   <script src="JS/main.js" defer></script>
-  <script src="JS/players.js" defer></script>
+<script>const playersByPosition = <?php echo json_encode($playersByPosition); ?>;</script>
   <script src="JS/1v1-cards.js" defer></script>
 </head>
 
@@ -74,7 +100,11 @@ require 'config/db.php';       // database connection -> $conn
         <span>Bot</span>
       </div>
       <div id="result-list"></div>
-
+<form id="save-form" action="save_score.php" method="post">
+  <input type="hidden" name="game_name" value="1v1">
+  <input type="hidden" name="score" id="scoreInput">
+  <button type="submit" class="pill-btn">Save Score</button>
+</form>
       <button id="again-btn" class="pill-btn">Try again</button>
     </section>
 

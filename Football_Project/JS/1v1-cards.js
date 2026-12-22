@@ -28,7 +28,7 @@ function shuffle(list) {
 function makeFace(player) {
   const img = document.createElement("img");
   img.className = "face";
-  img.src = "images/players/" + player.photo + ".png";
+  img.src = player.photo;
   img.alt = player.name;
   img.onerror = function () {
     img.remove();   
@@ -105,6 +105,7 @@ function openStage(slot) {
   pitchView.classList.add("hidden");
   stageView.classList.remove("hidden");
   document.body.classList.add("stage-mode");
+  $("#stage-view").hide().fadeIn(500);
 }
 
 
@@ -162,6 +163,7 @@ backBtn.addEventListener("click", function () {
     stageView.classList.add("hidden");
     pitchView.classList.remove("hidden");
     document.body.classList.remove("stage-mode");
+    $("#pitch-view").hide().fadeIn(500);
   }
 });
 
@@ -203,9 +205,12 @@ function showResults() {
   });
 
   resultScore.textContent = "You " + userWins + " - " + botWins + " Bot";
+  document.getElementById("scoreInput").value = userWins;
   resultText.textContent = userWins > botWins ? "YOU WON!" : botWins > userWins ? "YOU LOST" : "IT'S A DRAW";
   resultText.className = userWins > botWins ? "won" : botWins > userWins ? "lost" : "";
   window.scrollTo(0, 0);
+  $("#results-view").hide().fadeIn(800);
+$(".full.winner").animate({ width: "140px" }, 600).animate({ width: "120px" }, 600);
 }
 
 
@@ -221,4 +226,5 @@ againBtn.addEventListener("click", function () {
   progress.textContent = "Picked 0 / 11";
   resultsView.classList.add("hidden");
   pitchView.classList.remove("hidden");
+  $("#pitch-view").hide().fadeIn(500);
 });

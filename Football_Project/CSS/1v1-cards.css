@@ -363,3 +363,6 @@ body.stage-mode {
 .full.loser {
   opacity: 0.4;
 }
+#save-form {
+  margin-bottom: 15px;
+}
